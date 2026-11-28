@@ -10,21 +10,26 @@ public class VictoryManager : MonoBehaviour
 
     public void Victory()
     {
-        LevelProgress.CompleteCurrentLevel();  // débloque le niveau suivant dans le menu
+        LevelProgress.CompleteCurrentLevel();   // débloque le niveau suivant dans le menu
+        Time.timeScale = 0f;                    // le jeu s'arrête derrière l'écran de victoire
         victoryPanel.SetActive(true);
         victoryText.SetActive(true);
         restartButton.SetActive(true);
         nextButton.SetActive(true);
     }
 
-       public void RestartGame()
+    public void RestartGame()
     {
+        Time.timeScale = 1f;
         IntroManager.introOver = false;
+        BattleContext.DefeatedEnemies.Clear();     // les ennemis reviennent
+        BattleContext.HasReturnPosition = false;   // le joueur repart du début
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
     public void NextLevel()
     {
+        Time.timeScale = 1f;
         int next = SceneManager.GetActiveScene().buildIndex + 1;
         string path = next < SceneManager.sceneCountInBuildSettings
             ? SceneUtility.GetScenePathByBuildIndex(next)

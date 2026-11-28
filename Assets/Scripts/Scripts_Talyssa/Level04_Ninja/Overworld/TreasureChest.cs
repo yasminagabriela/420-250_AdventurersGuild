@@ -3,14 +3,21 @@ using UnityEngine.SceneManagement;
 
 namespace AdventurersGuild
 {
-    /// <summary>Coffre qui s'ouvre une seule fois, joue un son et soigne le joueur.</summary>
+    /// <summary>
+    /// Coffre qui s'ouvre une seule fois, joue un son et met des objets (ex. 2 Potions)
+    /// dans la barre d'inventaire de l'équipe.
+    /// </summary>
     public class TreasureChest : Interactable
     {
         [SerializeField] private SpriteRenderer spriteRenderer;
         [SerializeField] private Sprite closedSprite;
         [SerializeField] private Sprite openSprite;
-        [Tooltip("Points de vie redonnés au joueur (HealthManager de l'équipe).")]
-        [SerializeField] private int healAmount = 3;
+
+        [Header("Contenu du coffre")]
+        [Tooltip("Objet trouvé dans le coffre (glisser Items/Item_Potion).")]
+        [SerializeField] private ItemData item;
+        [Tooltip("Combien d'objets.")]
+        [SerializeField] private int itemCount = 2;
 
         [Header("Son (BF-17)")]
         [SerializeField] private AudioClip openSound;
@@ -30,14 +37,26 @@ namespace AdventurersGuild
 
         protected override void Interact()
         {
+            if (item == null)
+            {
+                Debug.LogWarning($"[TreasureChest] {name} : aucun objet dans le champ Item.");
+                return;
+            }
+
+            // Inventaire plein : le coffre reste fermé, on pourra revenir
+            if (!Inventory.AjouterItem(item, itemCount))
+            {
+                DialogueBox.Show("", new[] { "Tu ouvres le coffre...", "Ton inventaire est plein ! Reviens plus tard." });
+                return;
+            }
+
             UsedFlags.Add(Flag);
             spriteRenderer.sprite = openSprite;
             PlayOpenSound();
 
-            HealthManager health = PlayerHealth();
-            if (health != null) health.Heal(healAmount);
-
-            DialogueBox.Show("", new[] { "Tu ouvres le coffre...", "Une potion ! Tu récupères " + healAmount + " PV." });
+            string nom = string.IsNullOrEmpty(item.itemName) ? item.name : item.itemName;
+            string quoi = itemCount > 1 ? $"{itemCount} {nom}s" : $"1 {nom}";
+            DialogueBox.Show("", new[] { "Tu ouvres le coffre...", $"Tu trouves {quoi} !" });
         }
 
         private void PlayOpenSound()
