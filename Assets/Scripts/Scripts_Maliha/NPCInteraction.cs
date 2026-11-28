@@ -4,6 +4,9 @@ using TMPro;
 
 public class NPCInteraction : MonoBehaviour
 {
+    private const string PlayerTag = "Player";
+    // .StringToHash converts name to number once. Faster for unity than passing a string
+    private static readonly int IsTalkingParam = Animator.StringToHash("IsTalking");
     [SerializeField] private Animator animator;
     [SerializeField] private GameObject dialoguePanel;
     [SerializeField] private TMP_Text dialogueText;
@@ -20,12 +23,12 @@ public class NPCInteraction : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("Player"))
+        if (other.CompareTag(PlayerTag))
             playerNearby = true;
     }
     private void OnTriggerExit2D(Collider2D other)
     {
-        if (other.CompareTag("Player"))
+        if (other.CompareTag(PlayerTag))
         {
             playerNearby = false;
             if (isTalking)
@@ -50,7 +53,7 @@ public class NPCInteraction : MonoBehaviour
             return;
         isTalking = true;
         lineIndex = 0;
-        animator.SetBool("IsTalking", true);
+        animator.SetBool(IsTalkingParam, true);
         dialoguePanel.SetActive(true);
         dialogueText.text = lines[lineIndex];
     }
@@ -69,7 +72,7 @@ public class NPCInteraction : MonoBehaviour
         isTalking = false;
 
         if (animator != null)
-            animator.SetBool("IsTalking", false);
+            animator.SetBool(IsTalkingParam, false);
 
         if (dialoguePanel != null)
             dialoguePanel.SetActive(false);
