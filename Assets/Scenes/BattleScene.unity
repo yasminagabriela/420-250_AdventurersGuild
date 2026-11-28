@@ -1155,7 +1155,7 @@ MonoBehaviour:
   playerHealth: {fileID: 1453264566}
   enemyHealth: {fileID: 1695164602}
   playerAnimator: {fileID: 1453264565}
-  potion: {fileID: 0}
+  potion: {fileID: 11400000, guid: 5d4dded71674e9e49865de7c29002b5d, type: 2}
   attackDamage: 3
   healAmount: 4
   damageDelay: 0.4
