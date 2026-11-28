@@ -631,7 +631,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: GameScripts::BattleMusic
   musicSource: {fileID: 833601422}
-  defaultMusic: {fileID: 0}
+  defaultMusic: {fileID: 8300000, guid: eaf2f6267aede6944a744959a070ce58, type: 3}
   volume: 0.4
 --- !u!4 &833601421
 Transform:
@@ -661,7 +661,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 1
+  m_Volume: 0.4
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -1155,6 +1155,7 @@ MonoBehaviour:
   playerHealth: {fileID: 1453264566}
   enemyHealth: {fileID: 1695164602}
   playerAnimator: {fileID: 1453264565}
+  potion: {fileID: 0}
   attackDamage: 3
   healAmount: 4
   damageDelay: 0.4
