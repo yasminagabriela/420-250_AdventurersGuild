@@ -1,10 +1,17 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class IntroManager : MonoBehaviour
 {
     public GameObject introPanel;
+
+    [Header("Intro en plusieurs paragraphes")]
+    public TMP_Text introText;
+    [TextArea(2, 6)] public string[] paragraphs;
+
     private bool started;
+    private int index;
 
     // Remains true throughout scene leads - ex: when battle ends 
     public static bool introOver;
@@ -28,7 +35,10 @@ public class IntroManager : MonoBehaviour
         }
         introPanel.SetActive(true);
         // game freeze 
-        Time.timeScale = 0f; 
+        Time.timeScale = 0f;
+
+        if (paragraphs == null || paragraphs.Length == 0 || introText == null) return;
+        introText.text = paragraphs[index];
     }
 
     void Update()
@@ -36,8 +46,26 @@ public class IntroManager : MonoBehaviour
         if (started) 
             return;
 
-        if (Keyboard.current.enterKey.wasPressedThisFrame || Keyboard.current.numpadEnterKey.wasPressedThisFrame)
+        bool enterPressed = Keyboard.current.enterKey.wasPressedThisFrame || Keyboard.current.numpadEnterKey.wasPressedThisFrame;
+
+        if (!enterPressed) return;
+
+        if (paragraphs == null || paragraphs.Length == 0)
+        {
             StartGame();
+            return;
+        }
+
+        index++;
+        if (index >= paragraphs.Length)
+        {
+            StartGame();
+        }
+        else
+        {
+            if (paragraphs == null || paragraphs.Length == 0 || introText == null) return;
+            introText.text = paragraphs[index];
+        }
     }
 
     void StartGame()

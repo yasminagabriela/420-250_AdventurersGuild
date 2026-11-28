@@ -1,60 +1,28 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
 
 public class HealthBar : MonoBehaviour
 {
-    [SerializeField] private float barScale = 3f;
-    private const string BattleSceneName = "BattleScene";
-
-    // Position sur l'écran : (0, 0) = bas gauche, (1, 1) = haut droite
-    private const float NormalX = 0.08f;
-    private const float NormalY = 0.92f;
-    private const float BattleX = 0.22f;
-    private const float BattleY = 0.30f;
-    private const float EnemyBattleX = 0.78f;
-    private const float EnemyBattleY = 0.55f;
-
     [SerializeField] private HealthManager target;
-    [SerializeField] private SpriteRenderer spriteRenderer;
-    [SerializeField] private Sprite[] frames;
-    [SerializeField] private bool isEnemyBar = false;
+    [SerializeField] private Image image;
+    [SerializeField] private Sprite[] sprites;
 
-    private Camera _camera;
-    private float _screenX;
-    private float _screenY;
-
-    private void Awake()
+    private void Start()
     {
-        _camera = Camera.main;
-        spriteRenderer.sortingOrder = 100;
-        transform.localScale = new Vector3(barScale, barScale, 1f);
-
-        bool inBattle = SceneManager.GetActiveScene().name == BattleSceneName;
-
-        if (inBattle && isEnemyBar)
+        if (target == null)
         {
-            _screenX = EnemyBattleX;
-            _screenY = EnemyBattleY;
-        }
-        else if (inBattle)
-        {
-            _screenX = BattleX;
-            _screenY = BattleY;
-        }
-        else
-        {
-            _screenX = NormalX;
-            _screenY = NormalY;
+            GameObject player = GameObject.FindWithTag("Player");
+            if (player != null) target = player.GetComponent<HealthManager>();
         }
     }
 
-    private void LateUpdate()
+    private void Update()
     {
-        float distance = -_camera.transform.position.z;
-        transform.position = _camera.ViewportToWorldPoint(
-            new Vector3(_screenX, _screenY, distance));
+        if (target == null) return;
 
-        int index = Mathf.Clamp(target.currentHealth, 0, frames.Length - 1);
-        spriteRenderer.sprite = frames[index];
+        float ratio = (float)target.currentHealth / target.maxHealth;
+        int index = Mathf.RoundToInt(ratio * (sprites.Length - 1));
+        image.sprite = sprites[index];
     }
 }
