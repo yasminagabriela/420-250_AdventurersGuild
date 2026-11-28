@@ -111,10 +111,8 @@ MonoBehaviour:
   spriteRenderer: {fileID: 870918569612579800}
   closedSprite: {fileID: 21300000, guid: eae636764a7ad0d4a884850bd3021a29, type: 3}
   openSprite: {fileID: 21300000, guid: 28c85c38ffc35e44eae70a4daa66deb3, type: 3}
-  potions: 1
-  antidotes: 1
-  ethers: 1
-  gold: 25
+  item: {fileID: 11400000, guid: 5d4dded71674e9e49865de7c29002b5d, type: 2}
+  itemCount: 2
   openSound: {fileID: 8300000, guid: 2e4b561c7263629449555ceaa7432e49, type: 3}
   volume: 0.8
 --- !u!114 &5539238090826816418

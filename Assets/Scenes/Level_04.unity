@@ -4534,14 +4534,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7481131199925295401, guid: d787f50830cdf4e49b64d233a90f3807, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7481131199925295401, guid: d787f50830cdf4e49b64d233a90f3807, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7481131199925295401, guid: d787f50830cdf4e49b64d233a90f3807, type: 3}
       propertyPath: m_SizeDelta.y
+      value: 302.2893
+      objectReference: {fileID: 0}
+    - target: {fileID: 8142022536134511266, guid: d787f50830cdf4e49b64d233a90f3807, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9075931813851077560, guid: d787f50830cdf4e49b64d233a90f3807, type: 3}
@@ -5643,9 +5647,89 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1163132150535722112, guid: 92c407719484e0d48b8e279c2824fda5, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1163132150535722112, guid: 92c407719484e0d48b8e279c2824fda5, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1163132150535722112, guid: 92c407719484e0d48b8e279c2824fda5, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1163132150535722112, guid: 92c407719484e0d48b8e279c2824fda5, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2541534066805496695, guid: 92c407719484e0d48b8e279c2824fda5, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2541534066805496695, guid: 92c407719484e0d48b8e279c2824fda5, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2541534066805496695, guid: 92c407719484e0d48b8e279c2824fda5, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2541534066805496695, guid: 92c407719484e0d48b8e279c2824fda5, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3467721211010213872, guid: 92c407719484e0d48b8e279c2824fda5, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3467721211010213872, guid: 92c407719484e0d48b8e279c2824fda5, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3467721211010213872, guid: 92c407719484e0d48b8e279c2824fda5, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3467721211010213872, guid: 92c407719484e0d48b8e279c2824fda5, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3938685817626230240, guid: 92c407719484e0d48b8e279c2824fda5, type: 3}
       propertyPath: m_Name
       value: InventoryUI
+      objectReference: {fileID: 0}
+    - target: {fileID: 4733035219675839220, guid: 92c407719484e0d48b8e279c2824fda5, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4733035219675839220, guid: 92c407719484e0d48b8e279c2824fda5, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4733035219675839220, guid: 92c407719484e0d48b8e279c2824fda5, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4733035219675839220, guid: 92c407719484e0d48b8e279c2824fda5, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7993289243741356681, guid: 92c407719484e0d48b8e279c2824fda5, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7993289243741356681, guid: 92c407719484e0d48b8e279c2824fda5, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7993289243741356681, guid: 92c407719484e0d48b8e279c2824fda5, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7993289243741356681, guid: 92c407719484e0d48b8e279c2824fda5, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -20521,12 +20605,16 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 8454295427366251838, guid: e66b4c6bbcb733a40b06313e45a950de, type: 3}
+      propertyPath: rewardItem
+      value: 
+      objectReference: {fileID: 11400000, guid: 5d4dded71674e9e49865de7c29002b5d, type: 2}
+    - target: {fileID: 8454295427366251838, guid: e66b4c6bbcb733a40b06313e45a950de, type: 3}
       propertyPath: speakerName
       value: Ermite du kiosque
       objectReference: {fileID: 0}
     - target: {fileID: 8454295427366251838, guid: e66b4c6bbcb733a40b06313e45a950de, type: 3}
       propertyPath: rewardMessage
-      value: "Tu re\xE7ois 2 Potions !"
+      value: "Tu re\xE7ois 2 Potions ! Utilise-les avec Soigner en combat."
       objectReference: {fileID: 0}
     - target: {fileID: 8454295427366251838, guid: e66b4c6bbcb733a40b06313e45a950de, type: 3}
       propertyPath: lines.Array.size
@@ -20540,17 +20628,17 @@ PrefabInstance:
     - target: {fileID: 8454295427366251838, guid: e66b4c6bbcb733a40b06313e45a950de, type: 3}
       propertyPath: 'lines.Array.data[1]'
       value: "Une sir\xE8ne s'est install\xE9e sur le gu\xE9 de l'\xE9tang aux fleurs.
-        Son chant endort les voyageurs."
+        Elle est bien plus forte que les autres monstres."
       objectReference: {fileID: 0}
     - target: {fileID: 8454295427366251838, guid: e66b4c6bbcb733a40b06313e45a950de, type: 3}
       propertyPath: 'lines.Array.data[2]'
-      value: "Si tu tombes sous son charme, un coup peut te r\xE9veiller... Garde
-        des Potions sous la main."
+      value: En combat, choisis Attaquer pour frapper, ou Soigner pour boire une
+        Potion quand ta vie devient basse.
       objectReference: {fileID: 0}
     - target: {fileID: 8454295427366251838, guid: e66b4c6bbcb733a40b06313e45a950de, type: 3}
       propertyPath: 'lines.Array.data[3]'
-      value: Les serpents et les champignons empoisonnent. La Purification ou un
-        Antidote te sauveront.
+      value: "Les serpents, les champignons et les feux follets r\xF4dent dans la
+        for\xEAt. Ne les sous-estime pas !"
       objectReference: {fileID: 0}
     - target: {fileID: 8454295427366251838, guid: e66b4c6bbcb733a40b06313e45a950de, type: 3}
       propertyPath: 'lines.Array.data[4]'
