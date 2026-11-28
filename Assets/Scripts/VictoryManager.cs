@@ -17,9 +17,11 @@ public class VictoryManager : MonoBehaviour
         nextButton.SetActive(true);
     }
 
-       public void RestartGame()
+    public void RestartGame()
     {
         IntroManager.introOver = false;
+        BattleContext.DefeatedEnemies.Clear();     // les ennemis reviennent
+        BattleContext.HasReturnPosition = false;   // le joueur repart du début
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 

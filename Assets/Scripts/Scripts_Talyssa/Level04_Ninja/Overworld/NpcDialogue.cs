@@ -32,6 +32,8 @@ namespace AdventurersGuild
         [Header("Fin du niveau (optionnel)")]
         [Tooltip("Si rempli, charge cette scène après le dialogue de victoire (issue #18).")]
         [SerializeField] private string nextSceneName = "";
+        [Tooltip("Si rempli, affiche l'écran de victoire de l'équipe après le dialogue de victoire.")]
+        [SerializeField] private VictoryManager victoryManager;
 
         private string RewardFlag => $"reward:{SceneManager.GetActiveScene().name}:{name}";
 
@@ -45,7 +47,11 @@ namespace AdventurersGuild
             DialogueBox.Show(speakerName, toSay, () =>
             {
                 GiveRewardIfAny();
-                if (after && !string.IsNullOrEmpty(nextSceneName))
+                if (after && victoryManager != null)
+                {
+                    victoryManager.Victory();          // écran de victoire de l'équipe
+                }
+                else if (after && !string.IsNullOrEmpty(nextSceneName))
                 {
                     BattleContext.HasReturnPosition = false;
                     SceneManager.LoadScene(nextSceneName);
