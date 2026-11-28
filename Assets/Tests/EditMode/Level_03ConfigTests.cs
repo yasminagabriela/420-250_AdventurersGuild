@@ -36,5 +36,17 @@ public class Level_03ConfigTests
         // Assert
         Assert.IsNotNull(npc,
             $"Aucun GameObject racine n'a été trouvé avec le nom {expectedName}");
+
+        // Vérifier que NpcCharacter a un Collider2D configuré en trigger pour détecter l'approche du joueur (OnTriggerEnter2D)
+
+        // Act
+        Collider2D npcCollider = npc.GetComponent<Collider2D>();
+
+        // Assert
+        Assert.IsNotNull(npcCollider,
+            $"{expectedName} doit avoir un Collider2D pour détecter le joueur.");
+        Assert.IsTrue(npcCollider.isTrigger,
+            $"Le Collider2D de {expectedName} doit être un trigger, " +
+            "sinon OnTriggerEnter2D n'est jamais appelé.");
     }
 }
