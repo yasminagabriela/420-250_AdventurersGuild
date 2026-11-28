@@ -17,9 +17,10 @@ public class VictoryManager : MonoBehaviour
         nextButton.SetActive(true);
     }
 
-       public void RestartGame()
+    public void RestartGame()
     {
         IntroManager.introOver = false;
+        NPCInteraction.ResetProgress();
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 

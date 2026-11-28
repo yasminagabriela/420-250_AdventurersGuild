@@ -8,6 +8,13 @@ public class NPCInteraction : MonoBehaviour
     private const string PlayerTag = "Player";
     private static readonly int IsTalkingParam = Animator.StringToHash("IsTalking");
 
+    // Garde en mémoire, entre les scènes, que le joueur a écouté le NPC
+    public static bool RulesLearned { get; private set; }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetOnPlay() => RulesLearned = false;
+    public static void ResetProgress() => RulesLearned = false;
+
     [SerializeField] private Animator animator;
     [SerializeField] private GameObject dialoguePanel;
     [SerializeField] private TMP_Text dialogueText;
@@ -21,7 +28,13 @@ public class NPCInteraction : MonoBehaviour
     {
         dialoguePanel.SetActive(false);
         dialogue = new DialogueSequence(lines);
+
+        // Déjà écouté (retour de combat) : on réapplique la fin du dialogue
+        if (RulesLearned)
+            onDialogueFinished?.Invoke();
+
     }
+
 
     private void OnTriggerEnter2D(Collider2D other)
     {
@@ -72,7 +85,10 @@ public class NPCInteraction : MonoBehaviour
         StopTalking();
 
         if (finished)
+        {
+            RulesLearned = true;
             onDialogueFinished?.Invoke();
+        }
     }
 
     private void StopTalking()
