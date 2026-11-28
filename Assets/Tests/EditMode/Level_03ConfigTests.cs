@@ -4,6 +4,7 @@ using UnityEditor.SceneManagement;
 using System;
 using UnityEngine;
 using UnityEditor.Animations;
+using Object = UnityEngine.Object;
 public class Level_03ConfigTests
 {
     
@@ -83,5 +84,37 @@ public class Level_03ConfigTests
             $"Le controller doit contenir le paramètre {expectedParameter}.");
         Assert.AreEqual(AnimatorControllerParameterType.Bool, isTalking.type,
             $"Le paramètre {expectedParameter} doit être de type Bool.");
+
+        // NpcCharacter a le script NPCInteraction
+        // Act
+        NPCInteraction npcInteraction = npc.GetComponent<NPCInteraction>();
+
+        // Assert
+        Assert.IsNotNull(npcInteraction,
+            $"{expectedName} doit avoir le script NPCInteraction.");
+
+        // Vérifier les références de NPCInteraction assignées dans l'Inspector
+        // Arrange
+        var serializedInteraction = new SerializedObject(npcInteraction);
+
+        // Act
+        Object assignedAnimator =
+            serializedInteraction.FindProperty("animator").objectReferenceValue;
+        Object assignedPanel =
+            serializedInteraction.FindProperty("dialoguePanel").objectReferenceValue;
+        Object assignedText =
+            serializedInteraction.FindProperty("dialogueText").objectReferenceValue;
+        int actualLineCount =
+            serializedInteraction.FindProperty("lines").arraySize;
+
+        // Assert
+        Assert.AreSame(npcAnimator, assignedAnimator,
+            "NPCInteraction doit référencer l'Animator du NpcCharacter.");
+        Assert.IsNotNull(assignedPanel,
+            "NPCInteraction doit référencer le DialoguePanel.");
+        Assert.IsNotNull(assignedText,
+            "NPCInteraction doit référencer le texte du dialogue.");
+        Assert.Greater(actualLineCount, 0,
+            "Le NPC doit avoir au moins une ligne de dialogue.");
     }
 }
