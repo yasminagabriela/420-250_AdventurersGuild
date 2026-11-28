@@ -1,14 +1,16 @@
 using NUnit.Framework;
 using UnityEditor;
 using UnityEditor.SceneManagement;
-
+using System;
+using UnityEngine;
 public class Level_03ConfigTests
 {
     
     [Test]
     public void TestNpcCharacterConfig()
     {
-        // Arrange (ScenePath)
+        // Vérifier la scene 
+        // Arrange (scenePath)
         const string scenePath = "Assets/Scenes/Level_03.unity";
         // Act
         SceneAsset sceneAsset = AssetDatabase.LoadAssetAtPath<SceneAsset>(scenePath);
@@ -16,9 +18,23 @@ public class Level_03ConfigTests
         Assert.IsNotNull(sceneAsset,
             $"Aucune scène n'a été trouvée à l'emplacement {scenePath}");
 
+        // Vérifier que la scène charge 
         // Act
         var scene = EditorSceneManager.OpenScene(scenePath);
         // Assert
         Assert.IsTrue(scene.isLoaded, "La scène Level_03 n'est pas chargée");
+
+        // Le GameObject NpcCharacter est présent à la racine de la scène
+        // Arrange
+        const string expectedName = "NpcCharacter";
+        GameObject[] rootObjects = scene.GetRootGameObjects();
+
+        // Act
+        GameObject npc = Array.Find(rootObjects,
+            gameObject => gameObject.name == expectedName);
+
+        // Assert
+        Assert.IsNotNull(npc,
+            $"Aucun GameObject racine n'a été trouvé avec le nom {expectedName}");
     }
 }
