@@ -5,20 +5,20 @@ using TMPro;
 public class NPCInteraction : MonoBehaviour
 {
     private const string PlayerTag = "Player";
-    // .StringToHash converts name to number once. Faster for unity than passing a string
     private static readonly int IsTalkingParam = Animator.StringToHash("IsTalking");
+
     [SerializeField] private Animator animator;
     [SerializeField] private GameObject dialoguePanel;
     [SerializeField] private TMP_Text dialogueText;
     [SerializeField, TextArea(2, 5)] private string[] lines;
 
     private bool playerNearby = false;
-    private bool isTalking = false;
-    private int lineIndex = 0;
+    private DialogueSequence dialogue;
 
     private void Start()
     {
         dialoguePanel.SetActive(false);
+        dialogue = new DialogueSequence(lines);
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -26,22 +26,22 @@ public class NPCInteraction : MonoBehaviour
         if (other.CompareTag(PlayerTag))
             playerNearby = true;
     }
+
     private void OnTriggerExit2D(Collider2D other)
     {
         if (other.CompareTag(PlayerTag))
         {
             playerNearby = false;
-            if (isTalking)
+            if (dialogue.IsActive)
                 StopTalking();
         }
     }
-
 
     private void Update()
     {
         if (!playerNearby || !Keyboard.current.eKey.wasPressedThisFrame) return;
 
-        if (!isTalking)
+        if (!dialogue.IsActive)
             StartTalking();
         else
             NextLine();
@@ -49,27 +49,25 @@ public class NPCInteraction : MonoBehaviour
 
     private void StartTalking()
     {
-        if (lines.Length == 0) 
+        if (!dialogue.Begin())
             return;
-        isTalking = true;
-        lineIndex = 0;
+
         animator.SetBool(IsTalkingParam, true);
         dialoguePanel.SetActive(true);
-        dialogueText.text = lines[lineIndex];
+        dialogueText.text = dialogue.CurrentLine;
     }
 
     private void NextLine()
     {
-        lineIndex++;
-        if (lineIndex < lines.Length)
-            dialogueText.text = lines[lineIndex];
+        if (dialogue.Next())
+            dialogueText.text = dialogue.CurrentLine;
         else
             StopTalking();
     }
 
     private void StopTalking()
     {
-        isTalking = false;
+        dialogue.Cancel();
 
         if (animator != null)
             animator.SetBool(IsTalkingParam, false);
