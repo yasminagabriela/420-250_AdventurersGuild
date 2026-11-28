@@ -2882,6 +2882,9 @@ MonoBehaviour:
   - 'To win this level, you must : '
   - 1. Find the keys scattered across the map
   - '2. Defeat all the ennemies! '
+  onDialogueFinished:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
@@ -6907,7 +6910,7 @@ Rigidbody2D:
     m_Bits: 0
   m_Interpolate: 0
   m_SleepingMode: 1
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
   m_Constraints: 0
 --- !u!114 &696994721
 MonoBehaviour:
