@@ -1,6 +1,7 @@
-using UnityEngine;
-using UnityEngine.InputSystem;
 using TMPro;
+using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.InputSystem;
 
 public class NPCInteraction : MonoBehaviour
 {
@@ -11,6 +12,7 @@ public class NPCInteraction : MonoBehaviour
     [SerializeField] private GameObject dialoguePanel;
     [SerializeField] private TMP_Text dialogueText;
     [SerializeField, TextArea(2, 5)] private string[] lines;
+    [SerializeField] private UnityEvent onDialogueFinished;
 
     private bool playerNearby = false;
     private DialogueSequence dialogue;
@@ -60,9 +62,17 @@ public class NPCInteraction : MonoBehaviour
     private void NextLine()
     {
         if (dialogue.Next())
+        {
             dialogueText.text = dialogue.CurrentLine;
-        else
-            StopTalking();
+            return;
+        }
+
+        // Toutes les lignes ont été lues (différent de s'éloigner du NPC)
+        bool finished = dialogue.IsFinished;
+        StopTalking();
+
+        if (finished)
+            onDialogueFinished?.Invoke();
     }
 
     private void StopTalking()
