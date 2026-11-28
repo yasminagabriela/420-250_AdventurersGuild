@@ -21,6 +21,9 @@ public class PlayerControllerMaliha : MonoBehaviour
 
     void Awake()
     {
+        if (BattleContext.HasReturnPosition)
+            transform.position = BattleContext.PlayerReturnPosition;
+
         body = GetComponent<Rigidbody2D>();
         body.gravityScale = 0f;
         body.constraints = RigidbodyConstraints2D.FreezeRotation;
