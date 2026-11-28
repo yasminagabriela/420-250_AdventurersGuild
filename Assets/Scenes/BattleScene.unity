@@ -570,7 +570,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: GameScripts::BattleMusic
   musicSource: {fileID: 833601422}
-  defaultMusic: {fileID: 0}
+  defaultMusic: {fileID: 8300000, guid: eaf2f6267aede6944a744959a070ce58, type: 3}
   volume: 0.4
 --- !u!4 &833601421
 Transform:
@@ -600,7 +600,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 1
+  m_Volume: 0.4
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -1203,10 +1203,10 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0.083333336
-    y: 0.01111111
-    width: 0.2604167
-    height: 0.3333333
+    x: 0.41002044
+    y: 0.11344538
+    width: 0.51124746
+    height: 0.5042017
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 60
