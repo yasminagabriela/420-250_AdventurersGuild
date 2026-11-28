@@ -95,17 +95,22 @@ public class Level_03ConfigTests
 
         // Vérifier les références de NPCInteraction assignées dans l'Inspector
         // Arrange
+        const string animatorField = "animator";
+        const string panelField = "dialoguePanel";
+        const string textField = "dialogueText";
+        const string linesField = "lines";
+        const int minimumLineCount = 1;
         var serializedInteraction = new SerializedObject(npcInteraction);
 
         // Act
         Object assignedAnimator =
-            serializedInteraction.FindProperty("animator").objectReferenceValue;
+            serializedInteraction.FindProperty(animatorField).objectReferenceValue;
         Object assignedPanel =
-            serializedInteraction.FindProperty("dialoguePanel").objectReferenceValue;
+            serializedInteraction.FindProperty(panelField).objectReferenceValue;
         Object assignedText =
-            serializedInteraction.FindProperty("dialogueText").objectReferenceValue;
+            serializedInteraction.FindProperty(textField).objectReferenceValue;
         int actualLineCount =
-            serializedInteraction.FindProperty("lines").arraySize;
+            serializedInteraction.FindProperty(linesField).arraySize;
 
         // Assert
         Assert.AreSame(npcAnimator, assignedAnimator,
@@ -114,7 +119,7 @@ public class Level_03ConfigTests
             "NPCInteraction doit référencer le DialoguePanel.");
         Assert.IsNotNull(assignedText,
             "NPCInteraction doit référencer le texte du dialogue.");
-        Assert.Greater(actualLineCount, 0,
+        Assert.Greater(actualLineCount, minimumLineCount,
             "Le NPC doit avoir au moins une ligne de dialogue.");
     }
 }
