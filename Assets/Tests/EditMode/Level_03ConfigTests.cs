@@ -3,6 +3,7 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using System;
 using UnityEngine;
+using UnityEditor.Animations;
 public class Level_03ConfigTests
 {
     
@@ -48,5 +49,39 @@ public class Level_03ConfigTests
         Assert.IsTrue(npcCollider.isTrigger,
             $"Le Collider2D de {expectedName} doit être un trigger, " +
             "sinon OnTriggerEnter2D n'est jamais appelé.");
+
+        // Vérifier que NpcCharacter a un Animator qui utilise le controller NpcController
+        // Arrange
+        const string expectedControllerPath =
+            "Assets/Animation/Animations_Maliha/NPC/NpcController.controller";
+        AnimatorController expectedController =
+            AssetDatabase.LoadAssetAtPath<AnimatorController>(expectedControllerPath);
+
+        Assert.IsNotNull(expectedController,
+            $"Aucun AnimatorController trouvé à l'emplacement {expectedControllerPath}");
+
+        // Act
+        Animator npcAnimator = npc.GetComponent<Animator>();
+
+        // Assert
+        Assert.IsNotNull(npcAnimator,
+            $"{expectedName} doit avoir un Animator pour jouer l'animation Talk.");
+        Assert.AreSame(expectedController, npcAnimator.runtimeAnimatorController,
+            $"L'Animator de {expectedName} doit utiliser {expectedControllerPath}.");
+
+        // Le controller contient le paramètre bool IsTalking utilisé par NPCInteraction
+        // Arrange
+        const string expectedParameter = "IsTalking";
+
+        // Act
+        AnimatorControllerParameter isTalking = Array.Find(
+            expectedController.parameters,
+            parameter => parameter.name == expectedParameter);
+
+        // Assert
+        Assert.IsNotNull(isTalking,
+            $"Le controller doit contenir le paramètre {expectedParameter}.");
+        Assert.AreEqual(AnimatorControllerParameterType.Bool, isTalking.type,
+            $"Le paramètre {expectedParameter} doit être de type Bool.");
     }
 }
