@@ -8,6 +8,7 @@ public class BattleController : MonoBehaviour
     [SerializeField] private HealthManager playerHealth;
     [SerializeField] private HealthManager enemyHealth;
     [SerializeField] private Animator playerAnimator;
+    [SerializeField] private ItemData potion;          // glisser Item_Potion dans l'Inspector
 
     [Header("Joueur")]
     [SerializeField] private int attackDamage = 3;
@@ -35,6 +36,10 @@ public class BattleController : MonoBehaviour
     [SerializeField] private float endDelay = 1.5f;
     [Tooltip("Scène chargée quand le joueur perd le combat.")]
     [SerializeField] private string gameOverSceneName = "GameOver";
+
+    [Header("Effets")]
+    [SerializeField] private GameObject clawEffectPrefab;
+    [SerializeField] private Vector3 effectOffset = Vector3.zero;
 
     private BattleState _state = BattleState.PlayerTurn;
     private bool _busy;
@@ -91,16 +96,12 @@ public class BattleController : MonoBehaviour
                 break;
 
             case 1:
-                if (PlayerHealth >= playerHealth.maxHealth)
+                if (!CanHeal())
                 {
                     _busy = false;
-                    yield break;            // vie pleine : le tour n'est pas consommé
+                    yield break;            // vie pleine ou pas de potion : le tour n'est pas consommé
                 }
-                playerHealth.Heal(healAmount);
-                if (playerSounds != null) playerSounds.PlayHeal();
-                if (PlayerHealth > lowHealth) _tauntPlayed = false;
-                Debug.Log($"Joueur : {PlayerHealth}/{playerHealth.maxHealth}");
-                yield return new WaitForSeconds(0.5f);
+                yield return StartCoroutine(HealTurn());
                 break;
 
             case 2:
@@ -130,12 +131,14 @@ public class BattleController : MonoBehaviour
         if (enemyHealth != null)
         {
             enemyHealth.TakeDamage(attackDamage);
+            SpawnEffect(clawEffectPrefab, enemyHealth.transform);
             Debug.Log($"Ennemi : {EnemyHealth}");
         }
 
         if (EnemyHealth == 0)
         {
             PlayEnemySound(EnemySounds.EnemySoundType.Death);
+            enemyAnimator.SetTrigger("Die");
         }
         else if (EnemyHealth <= lowHealth && !_lowHealthPlayed)
         {
@@ -145,9 +148,32 @@ public class BattleController : MonoBehaviour
         else
         {
             PlayEnemySound(EnemySounds.EnemySoundType.Hurt);
+            enemyAnimator.SetTrigger("Hurt");
         }
 
         yield return new WaitForSeconds(Mathf.Max(0f, attackDuration - damageDelay));
+    }
+
+    // Le joueur peut se soigner seulement s'il n'a pas toute sa vie ET qu'il a une potion
+    private bool CanHeal()
+    {
+        if (playerHealth == null || PlayerHealth >= playerHealth.maxHealth) return false;
+        if (potion == null || Inventory.Compter(potion) == 0)
+        {
+            Debug.Log("Aucune potion !");
+            return false;
+        }
+        return true;
+    }
+
+    private IEnumerator HealTurn()
+    {
+        Inventory.RetirerItem(potion);                  // utilise 1 potion
+        playerHealth.Heal(potion.soin);                 // le soin de HealthManager / Health
+        if (playerSounds != null) playerSounds.PlayHeal();
+        if (PlayerHealth > lowHealth) _tauntPlayed = false;
+        Debug.Log($"Joueur : {PlayerHealth}/{playerHealth.maxHealth} (potions : {Inventory.Compter(potion)})");
+        yield return new WaitForSeconds(0.5f);
     }
 
     private IEnumerator AdvanceTurn()
@@ -200,8 +226,21 @@ public class BattleController : MonoBehaviour
         if (playerHealth != null)
         {
             playerHealth.TakeDamage(damage);
-            Debug.Log($"Joueur : {PlayerHealth}");
+            SpawnEffect(clawEffectPrefab, playerHealth.transform);
+
+            if (playerHealth.currentHealth == 0)
+            {
+                playerAnimator.SetTrigger("Die");
+                yield return new WaitForSeconds(1f);
+                SceneManager.LoadScene("GameOver");
+            }
+
+            else
+            {
+                playerAnimator.SetTrigger("Hurt");
+            }
         }
+
         PlayEnemyAttackSound();
         yield return StartCoroutine(FlashPlayer());
 
@@ -324,5 +363,11 @@ public class BattleController : MonoBehaviour
 
         BattleContext.IgnoreBattlesUntil = Time.time + 2f;
         SceneManager.LoadScene(BattleContext.ReturnSceneName);
+    }
+
+    private void SpawnEffect(GameObject prefab, Transform target)
+    {
+        if (prefab == null || target == null) return;
+        Instantiate(prefab, target.position + effectOffset, Quaternion.identity);
     }
 }

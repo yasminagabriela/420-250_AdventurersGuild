@@ -5,6 +5,8 @@ public class BattleTheme : ScriptableObject
 {
     [Header("Décor")]
     public Sprite background;
+    [Tooltip("Fond de l'écran Game Over pour ce niveau. Vide = même fond que le combat.")]
+    public Sprite gameOverBackground;
 
     [Header("Joueur en combat")]
     public RuntimeAnimatorController playerAnimator;
@@ -26,4 +28,6 @@ public class BattleTheme : ScriptableObject
     public AudioClip attackStartClip;
     public AudioClip attackEndClip;
     public AudioClip healClip;
+    [Tooltip("Son de l'écran Game Over pour ce niveau. Vide = son par défaut de la scène GameOver.")]
+    public AudioClip gameOverClip;
 }
