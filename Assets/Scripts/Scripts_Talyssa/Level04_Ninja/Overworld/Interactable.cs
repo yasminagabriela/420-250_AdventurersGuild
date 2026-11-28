@@ -49,8 +49,8 @@ namespace AdventurersGuild
                 _closest = this;
             if (!PlayerInRange && _closest == this) _closest = null;
 
-            if (_closest == this && CanInteract && !DialogueBox.IsOpen
-                && Time.frameCount != DialogueBox.LastClosedFrame && GameInput.Interact)
+            if (_closest == this && CanInteract && !DialogueBox.IsOpen && Time.timeScale > 0f
+            && Time.frameCount != DialogueBox.LastClosedFrame && GameInput.Interact)
                 Interact();
         }
 
@@ -59,7 +59,7 @@ namespace AdventurersGuild
 
         protected virtual void OnGUI()
         {
-            if (_closest != this || !CanInteract || DialogueBox.IsOpen) return;
+            if (_closest != this || !CanInteract || DialogueBox.IsOpen || Time.timeScale == 0f) return;
             Vector2 v = PixelGUI.WorldToVirtual(transform.position + promptOffset);
             float bob = Mathf.Sin(Time.time * 5f) * 1.5f;
             PixelGUI.Window(new Rect(v.x - 9, v.y - 18 + bob, 18, 18));
