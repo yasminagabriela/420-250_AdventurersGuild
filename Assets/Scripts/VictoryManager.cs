@@ -8,6 +8,13 @@ public class VictoryManager : MonoBehaviour
     public GameObject restartButton;
     public GameObject nextButton;
 
+    [Header("Musique de victoire (optionnel)")]
+    [Tooltip("Vide = pas de musique, la musique du niveau continue.")]
+    [SerializeField] private AudioClip victoryMusic;
+    [Range(0f, 1f)][SerializeField] private float volume = 0.8f;
+    [Tooltip("Coché = la musique recommence en boucle.")]
+    [SerializeField] private bool loop = false;
+
     public void Victory()
     {
         LevelProgress.CompleteCurrentLevel();   // débloque le niveau suivant dans le menu
@@ -16,6 +23,25 @@ public class VictoryManager : MonoBehaviour
         victoryText.SetActive(true);
         restartButton.SetActive(true);
         nextButton.SetActive(true);
+        PlayVictoryMusic();
+    }
+
+    private void PlayVictoryMusic()
+    {
+        if (victoryMusic == null) return;
+
+        // Arrête la musique du niveau (et les autres sons) pour laisser place à la victoire
+        foreach (AudioSource s in FindObjectsByType<AudioSource>(FindObjectsSortMode.None))
+            s.Stop();
+
+        AudioListener.pause = false;
+        AudioSource source = GetComponent<AudioSource>();
+        if (source == null) source = gameObject.AddComponent<AudioSource>();
+        source.clip = victoryMusic;
+        source.volume = volume;
+        source.loop = loop;
+        source.playOnAwake = false;
+        source.Play();
     }
 
     public void RestartGame()
