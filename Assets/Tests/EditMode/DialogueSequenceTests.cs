@@ -114,4 +114,21 @@ public class DialogueSequenceTests
         Assert.IsNull(dialogue.CurrentLine,
             "Aucune ligne ne doit être affichée après Cancel().");
     }
+
+    [Test]
+    public void TestConstructorWhenLinesAreNull()
+    {
+        // Arrange
+        string[] noLines = null;
+
+        // Act
+        var dialogue = new DialogueSequence(noLines);
+        bool started = dialogue.Begin();
+
+        // Assert
+        Assert.IsFalse(started,
+            "Un dialogue créé sans tableau de lignes ne doit pas pouvoir commencer.");
+        Assert.IsFalse(dialogue.IsActive, "Le dialogue ne doit pas être actif.");
+        Assert.IsFalse(dialogue.IsFinished, "Le dialogue ne doit pas être terminé.");
+    }
 }
