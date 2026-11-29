@@ -3191,6 +3191,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 984520856285813905, guid: c20ef13dc20a7c94a9df943aa03421aa, type: 3}
+      propertyPath: maxHealth
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 3275292806937358340, guid: c20ef13dc20a7c94a9df943aa03421aa, type: 3}
       propertyPath: m_GravityScale
       value: 0
@@ -3233,6 +3237,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 4414894221344949122, guid: c20ef13dc20a7c94a9df943aa03421aa, type: 3}
+    - {fileID: 7361820600830666988, guid: c20ef13dc20a7c94a9df943aa03421aa, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
@@ -3324,7 +3329,7 @@ MonoBehaviour:
   theme: {fileID: 11400000, guid: 143b3d3af8be07545b4570144f35c7db, type: 2}
   enemyId: Ennemy_2
   battleSceneName: BattleScene
-  animator: {fileID: 970778178}
+  animator: {fileID: 625928396}
   patrol: {fileID: 625928397}
   attackDelay: 0.4
   enemyData: {fileID: 11400000, guid: 2fee5aeb5b4a25240b859b799a6c9914, type: 2}
@@ -7979,6 +7984,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 984520856285813905, guid: c20ef13dc20a7c94a9df943aa03421aa, type: 3}
+      propertyPath: maxHealth
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 3275292806937358340, guid: c20ef13dc20a7c94a9df943aa03421aa, type: 3}
       propertyPath: m_GravityScale
       value: 0
@@ -8048,9 +8057,6 @@ PrefabInstance:
       addedObject: {fileID: 970778178}
     - targetCorrespondingSourceObject: {fileID: 4999377120159075789, guid: c20ef13dc20a7c94a9df943aa03421aa, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 970778179}
-    - targetCorrespondingSourceObject: {fileID: 4999377120159075789, guid: c20ef13dc20a7c94a9df943aa03421aa, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 970778188}
   m_SourcePrefab: {fileID: 100100000, guid: c20ef13dc20a7c94a9df943aa03421aa, type: 3}
 --- !u!1 &970778177 stripped
@@ -8080,25 +8086,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &970778179
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 970778177}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5eb1df2754d165d4a8386db0e9054ab1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: GameScripts::BattleTrigger
-  theme: {fileID: 11400000, guid: 143b3d3af8be07545b4570144f35c7db, type: 2}
-  enemyId: Ennemy_1
-  battleSceneName: BattleScene
-  animator: {fileID: 970778178}
-  patrol: {fileID: 0}
-  attackDelay: 0.6
-  enemyData: {fileID: 11400000, guid: 2fee5aeb5b4a25240b859b799a6c9914, type: 2}
 --- !u!114 &970778188
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9597,6 +9584,14 @@ PrefabInstance:
     - target: {fileID: 4999377120159075789, guid: c20ef13dc20a7c94a9df943aa03421aa, type: 3}
       propertyPath: m_Name
       value: Ennemy_3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7361820600830666988, guid: c20ef13dc20a7c94a9df943aa03421aa, type: 3}
+      propertyPath: enemyId
+      value: Ennemy_3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7361820600830666988, guid: c20ef13dc20a7c94a9df943aa03421aa, type: 3}
+      propertyPath: attackDelay
+      value: 0.4
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
