@@ -53,4 +53,25 @@ public class DialogueSequenceTests
         Assert.IsFalse(dialogue.IsFinished,
             "Le dialogue ne doit pas être terminé s'il affiche encore une ligne.");
     }
+
+    [Test]
+    public void TestNextWhenOnLastLine()
+    {
+        // Arrange
+        const string lastLine = "Parle-moi avant de partir.";
+        var dialogue = new DialogueSequence(new[] { lastLine });
+        dialogue.Begin();
+
+        // Act
+        bool hasNextLine = dialogue.Next();
+
+        // Assert
+        Assert.IsFalse(hasNextLine, "Next() doit échouer quand il n'y a plus de ligne.");
+        Assert.IsTrue(dialogue.IsFinished,
+            "Le dialogue doit être terminé après la dernière ligne.");
+        Assert.IsFalse(dialogue.IsActive,
+            "Le dialogue ne doit plus être actif une fois terminé.");
+        Assert.IsNull(dialogue.CurrentLine,
+            "Aucune ligne ne doit être affichée une fois le dialogue terminé.");
+    }
 }
