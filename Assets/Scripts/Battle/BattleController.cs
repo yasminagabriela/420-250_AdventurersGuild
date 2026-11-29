@@ -387,8 +387,7 @@ public class BattleController : MonoBehaviour
 
     private void Trigger(Animator animator, string trigger)
     {
-        if (animator != null || animator.enabled ||
-            animator.runtimeAnimatorController == null)
+        if (animator == null || !animator.enabled || animator.runtimeAnimatorController == null)
             return;
 
         foreach (AnimatorControllerParameter parameter in animator.parameters)
