@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 3a11268ca73c4384b968ffe932f1a86d
+guid: 560b32d3bc96a7c458be3d3582d110c3
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 2511502522340353921
-    second: bar_fill_mp_0
+      213: 4476715216608279571
+    second: fond_menu_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -75,7 +75,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: bar_fill_mp_0
+      name: fond_menu_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 58
-        height: 6
+        width: 736
+        height: 411
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 1872890dc36aad220800000000000000
-      internalID: 2511502522340353921
+      spriteID: 31cb58655cc702e30800000000000000
+      internalID: 4476715216608279571
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      bar_fill_mp_0: 2511502522340353921
+      fond_menu_0: 4476715216608279571
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

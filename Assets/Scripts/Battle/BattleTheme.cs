@@ -30,4 +30,11 @@ public class BattleTheme : ScriptableObject
     public AudioClip healClip;
     [Tooltip("Son de l'écran Game Over pour ce niveau. Vide = son par défaut de la scène GameOver.")]
     public AudioClip gameOverClip;
+
+    [Header("Animations")]
+    public bool useHurtAnimation = true;
+    public bool useDieAnimation = true;
+
+    [Header("Fin du combat")]
+    public string gameOverScene;   // vide = scène par défaut de BattleController
 }
