@@ -1,6 +1,7 @@
 
 public class Health
 {
+    // Appliquer des dégâts
     public static int ApplyDamage(int currentHealth, int damage)
     {
         int newHealth = currentHealth - damage;
@@ -11,6 +12,7 @@ public class Health
         return newHealth;
     }
 
+    // Guérir
     public static int Heal(int currentHealth, int amount, int maxHealth)
     {
         int newHealth = currentHealth + amount;

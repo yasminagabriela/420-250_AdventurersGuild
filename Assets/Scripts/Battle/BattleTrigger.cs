@@ -48,10 +48,26 @@ public class BattleTrigger : MonoBehaviour
         // Gloob attaque, le joueur se fâche
         animator.SetTrigger("Attack");
         Animator playerAnim = player.GetComponent<Animator>();
-        if (playerAnim != null) playerAnim.SetTrigger("Mad");
+        if (playerAnim != null) Trigger(playerAnim, "Mad");
 
         yield return new WaitForSeconds(attackDelay);
 
         SceneManager.LoadScene(battleSceneName);
+    }
+
+    private void Trigger(Animator animator, string trigger)
+    {
+        if (animator == null || !animator.enabled
+            || animator.runtimeAnimatorController == null)
+            return;
+
+        foreach (AnimatorControllerParameter p in animator.parameters)
+        {
+            if (p.name == trigger && p.type == AnimatorControllerParameterType.Trigger)
+            {
+                animator.SetTrigger(trigger);
+                return;
+            }
+        }
     }
 }

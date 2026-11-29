@@ -8,6 +8,7 @@ public class FootstepSound : MonoBehaviour
     [SerializeField] private Animator animator;
     [SerializeField] private AudioSource audioSource;
 
+    // Joue le son des pas à intervalles réguliers lorsque le personnage se déplace
     private void Update()
     {
         _timer -= Time.deltaTime;
