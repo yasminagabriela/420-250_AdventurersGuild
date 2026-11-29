@@ -136,7 +136,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &11057891
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1914,6 +1914,9 @@ MonoBehaviour:
   victoryText: {fileID: 11057890}
   restartButton: {fileID: 557429309}
   nextButton: {fileID: 904123766}
+  victoryMusic: {fileID: 8300000, guid: b68883d40eabdfd45b72c2a40ebd6cfc, type: 3}
+  volume: 0.8
+  loop: 0
 --- !u!4 &410013120
 Transform:
   m_ObjectHideFlags: 0
@@ -2340,7 +2343,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &557429310
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3553,7 +3556,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &904123767
 RectTransform:
   m_ObjectHideFlags: 0
@@ -19994,7 +19997,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1757618281
 MonoBehaviour:
   m_ObjectHideFlags: 0
