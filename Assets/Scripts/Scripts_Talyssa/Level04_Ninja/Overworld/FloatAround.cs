@@ -5,6 +5,10 @@ namespace AdventurersGuild
     /// <summary>Flotte doucement autour de sa position (papillons, fée, feu follet).</summary>
     public class FloatAround : MonoBehaviour
     {
+        private const float VerticalFrequency = 2.1f;   // monte et descend plus vite qu'il ne va de côté
+        private const float MaxRandomPhase = 10f;
+        private const float FlipThreshold = 0.0005f;
+
         [SerializeField] private Vector2 amplitude = new Vector2(0.6f, 0.25f);
         [SerializeField] private float speed = 1.2f;
         [SerializeField] private bool flipWithDirection = true;
@@ -14,21 +18,31 @@ namespace AdventurersGuild
         private float _phase;
         private float _lastX;
 
+        /// <summary>Décalage par rapport à la position de départ au temps t.</summary>
+        public static Vector3 FloatOffset(float t, Vector2 amplitude)
+        {
+            return new Vector3(Mathf.Sin(t) * amplitude.x, Mathf.Sin(t * VerticalFrequency) * amplitude.y, 0f);
+        }
+
         private void Start()
         {
             _origin = transform.localPosition;
-            _phase = Random.value * 10f;
+            _phase = Random.value * MaxRandomPhase;   // chaque objet flotte différemment
             _lastX = _origin.x;
         }
 
         private void Update()
         {
-            float t = Time.time * speed + _phase;
-            Vector3 p = _origin + new Vector3(Mathf.Sin(t) * amplitude.x, Mathf.Sin(t * 2.1f) * amplitude.y, 0f);
-            transform.localPosition = p;
-            if (flipWithDirection && spriteRenderer != null && Mathf.Abs(p.x - _lastX) > 0.0005f)
-                spriteRenderer.flipX = p.x < _lastX;
-            _lastX = p.x;
+            Vector3 position = _origin + FloatOffset(Time.time * speed + _phase, amplitude);
+            transform.localPosition = position;
+            FaceMovement(position.x);
+            _lastX = position.x;
+        }
+
+        private void FaceMovement(float x)
+        {
+            if (flipWithDirection && spriteRenderer != null && Mathf.Abs(x - _lastX) > FlipThreshold)
+                spriteRenderer.flipX = x < _lastX;
         }
     }
 }
