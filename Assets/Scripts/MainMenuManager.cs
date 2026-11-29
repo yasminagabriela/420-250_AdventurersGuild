@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -34,8 +35,7 @@ public class MainMenuManager : MonoBehaviour
     [Range(0f, 1f)][SerializeField] private float volume = 0.6f;
 
     private Outline _blink;
-    private readonly System.Collections.Generic.Dictionary<Graphic, Color> _originalColors =
-        new System.Collections.Generic.Dictionary<Graphic, Color>();
+    private readonly Dictionary<Graphic, Color> _originalColors = new Dictionary<Graphic, Color>();
 
     private void Start()
     {
@@ -58,8 +58,7 @@ public class MainMenuManager : MonoBehaviour
     /// <summary>Met chaque bouton à jour : gris et bloqué, ou ouvert (et clignotant si c'est le niveau à jouer).</summary>
     public void RefreshLevels()
     {
-        if (_blink != null) Destroy(_blink);
-        _blink = null;
+        StopBlinking();
         if (levels == null) return;
 
         int current = CurrentLevel();
@@ -68,25 +67,49 @@ public class MainMenuManager : MonoBehaviour
             if (slot == null || slot.button == null) continue;
 
             bool open = LevelProgress.IsUnlocked(slot.level);
-            int level = slot.level;
-            slot.button.onClick.RemoveAllListeners();
-            slot.button.onClick.AddListener(() => LoadLevel(level));
-            slot.button.interactable = open;
-
-            // Gris sur le bouton, son texte et le personnage quand c'est bloqué
-            foreach (Graphic g in slot.button.GetComponentsInChildren<Graphic>(true))
-                if (g != slot.button.targetGraphic) SetLocked(g, !open);
-            ColorBlock colors = slot.button.colors;
-            colors.disabledColor = lockedColor;
-            slot.button.colors = colors;
-            if (slot.character != null) SetLocked(slot.character, !open);
-
+            ConnectButton(slot, open);
+            ShowLockedState(slot, open);
             if (slot.level == current)
-            {
-                _blink = slot.button.gameObject.AddComponent<Outline>();
-                _blink.effectDistance = blinkThickness;
-            }
+                StartBlinking(slot.button);
         }
+    }
+
+    private void ConnectButton(LevelSlot slot, bool open)
+    {
+        int level = slot.level;
+        slot.button.onClick.RemoveAllListeners();
+        slot.button.onClick.AddListener(() => LoadLevel(level));
+        slot.button.interactable = open;
+    }
+
+    // Gris sur le bouton, son texte et le personnage quand c'est bloqué
+    private void ShowLockedState(LevelSlot slot, bool open)
+    {
+        foreach (Graphic graphic in slot.button.GetComponentsInChildren<Graphic>(true))
+        {
+            if (graphic != slot.button.targetGraphic)
+                SetLocked(graphic, !open);
+        }
+
+        ColorBlock colors = slot.button.colors;
+        colors.disabledColor = lockedColor;
+        slot.button.colors = colors;
+
+        if (slot.character != null)
+            SetLocked(slot.character, !open);
+    }
+
+    private void StartBlinking(Button button)
+    {
+        _blink = button.gameObject.AddComponent<Outline>();
+        _blink.effectDistance = blinkThickness;
+    }
+
+    private void StopBlinking()
+    {
+        if (_blink != null)
+            Destroy(_blink);
+        _blink = null;
     }
 
     // Gris si bloqué, sinon on remet la couleur d'origine (choisie dans l'Inspector)
@@ -115,10 +138,7 @@ public class MainMenuManager : MonoBehaviour
     {
         if (!LevelProgress.IsUnlocked(level)) return;   // sécurité
 
-        // Nouvelle partie : ennemis réapparaissent, joueur au point de départ
-        BattleContext.DefeatedEnemies.Clear();
-        BattleContext.HasReturnPosition = false;
-        BattleContext.IgnoreBattlesUntil = 0f;
+        GameFlow.ResetLevelState();   // nouvelle partie : ennemis revenus, joueur au départ
         SceneManager.LoadScene(LevelProgress.SceneName(level));
     }
 
@@ -133,21 +153,11 @@ public class MainMenuManager : MonoBehaviour
 
     public void Quit()
     {
-#if UNITY_EDITOR
-        UnityEditor.EditorApplication.isPlaying = false;
-#else
-        Application.Quit();
-#endif
+        GameFlow.Quit();
     }
 
     private void PlayMusic()
     {
-        if (menuMusic == null) return;
-        AudioSource source = GetComponent<AudioSource>();
-        if (source == null) source = gameObject.AddComponent<AudioSource>();
-        source.clip = menuMusic;
-        source.volume = volume;
-        source.loop = true;
-        source.Play();
+        SoundPlayer.Play(gameObject, menuMusic, volume, true);
     }
 }
