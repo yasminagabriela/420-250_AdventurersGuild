@@ -20749,7 +20749,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8454295427366251838, guid: e66b4c6bbcb733a40b06313e45a950de, type: 3}
       propertyPath: rewardMessage
-      value: "Tu re\xE7ois 2 Potions ! Utilise-les avec Soigner en combat."
+      value: "Tu re\xE7ois 3 Potions ! Utilise-les avec Soigner en combat."
+      objectReference: {fileID: 0}
+    - target: {fileID: 8454295427366251838, guid: e66b4c6bbcb733a40b06313e45a950de, type: 3}
+      propertyPath: rewardItemCount
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 8454295427366251838, guid: e66b4c6bbcb733a40b06313e45a950de, type: 3}
       propertyPath: lines.Array.size

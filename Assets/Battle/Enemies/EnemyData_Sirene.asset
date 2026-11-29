@@ -17,7 +17,7 @@ MonoBehaviour:
   attackSprite: {fileID: 21300000, guid: c7b4787cb2bfcc34492c5e8af52d915e, type: 3}
   attackEffectSprite: {fileID: 0}
   animatorController: {fileID: 9100000, guid: a4231cfeb981a214e9889f97750f234e, type: 2}
-  maxHealth: 12
+  maxHealth: 9
   attackDamage: 2
   clips: []
   volume: 0.5
