@@ -50,6 +50,17 @@ public class Level_03Tests
         Assert.IsNotNull(key,
             $"Aucun GameObject actif n'a été trouvé avec le nom {keyName}.");
 
+        // Trouver une autre clé, que le joueur ne touchera pas
+        // Arrange
+        const string otherKeyName = "Key (1)";
+
+        // Act
+        GameObject otherKey = GameObject.Find(otherKeyName);
+
+        // Assert (garde)
+        Assert.IsNotNull(otherKey,
+            $"Aucun GameObject actif n'a été trouvé avec le nom {otherKeyName}.");
+
         // Au départ - la clé est présente sur la carte? 
         // Act
         bool keyActiveAtStart = key.activeInHierarchy;
@@ -79,5 +90,8 @@ public class Level_03Tests
         // Assert : la clé a été ramassée, elle n'est plus sur la carte
         Assert.IsFalse(key.activeInHierarchy,
             "La clé doit disparaître de la carte quand le joueur la touche.");
+
+        Assert.IsTrue(otherKey.activeInHierarchy,
+            "Seule la clé touchée doit disparaître; les autres clés doivent rester sur la carte.");
     }
 }
