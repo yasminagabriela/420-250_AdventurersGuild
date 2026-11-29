@@ -50,5 +50,12 @@ public class Level_03Tests
         // Assert (vérification préalable)
         Assert.IsTrue(keyActiveAtStart,
             "La clé doit être présente sur la carte avant que le joueur la touche.");
+
+        // Scénario automatisé : mettre le joueur sur la clé
+        // Arrange : puisque l'intro gèle le jeu (Time.timeScale = 0), on le change pour qu'il soit pas gèlé 
+        Time.timeScale = 1f;
+
+        // Act 
+        player.transform.position = key.transform.position;
     }
 }
