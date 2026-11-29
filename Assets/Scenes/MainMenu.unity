@@ -299,7 +299,7 @@ MonoBehaviour:
   blinkSpeed: 3
   blinkThickness: {x: 8, y: -8}
   menuMusic: {fileID: 8300000, guid: b68883d40eabdfd45b72c2a40ebd6cfc, type: 3}
-  volume: 0.6
+  volume: 0.3
 --- !u!4 &304858102
 Transform:
   m_ObjectHideFlags: 0
