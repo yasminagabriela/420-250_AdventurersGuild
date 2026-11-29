@@ -57,5 +57,14 @@ public class Level_03Tests
 
         // Act 
         player.transform.position = key.transform.position;
+
+        // Laisser la physique détecter le contact
+        const int physicsFramesToWait = 3;
+        for (int i = 0; i < physicsFramesToWait; i++)
+            yield return new WaitForFixedUpdate();
+
+        // Assert : la clé a été ramassée, elle n'est plus sur la carte
+        Assert.IsFalse(key.activeInHierarchy,
+            "La clé doit disparaître de la carte quand le joueur la touche.");
     }
 }
