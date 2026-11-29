@@ -12,10 +12,13 @@ public class BattleController : MonoBehaviour
 
     [Header("Joueur")]
     [SerializeField] private int attackDamage = 3;
-    [SerializeField] private int healAmount = 4;
     [SerializeField] private float damageDelay = 0.4f;           // moment du coup dans l'animation
     [SerializeField] private float attackDuration = 0.85f;
     [SerializeField] private PlayerSounds playerSounds;
+
+    [Header("Animations")]
+    [SerializeField] private bool useHurtAnimation = true;
+    [SerializeField] private bool useDieAnimation = true;
 
     [Header("Ennemi")]
     [SerializeField] private BattleEnemyApplier enemyApplier;
@@ -138,7 +141,9 @@ public class BattleController : MonoBehaviour
         if (EnemyHealth == 0)
         {
             PlayEnemySound(EnemySounds.EnemySoundType.Death);
-            enemyAnimator.SetTrigger("Die");
+
+            if (useDieAnimation)
+                Trigger(enemyAnimator, "Die");
         }
         else if (EnemyHealth <= lowHealth && !_lowHealthPlayed)
         {
@@ -148,7 +153,9 @@ public class BattleController : MonoBehaviour
         else
         {
             PlayEnemySound(EnemySounds.EnemySoundType.Hurt);
-            enemyAnimator.SetTrigger("Hurt");
+
+            if (useHurtAnimation)
+                Trigger(enemyAnimator, "Hurt");
         }
 
         yield return new WaitForSeconds(Mathf.Max(0f, attackDuration - damageDelay));
@@ -230,14 +237,14 @@ public class BattleController : MonoBehaviour
 
             if (playerHealth.currentHealth == 0)
             {
-                playerAnimator.SetTrigger("Die");
-                yield return new WaitForSeconds(1f);
-                SceneManager.LoadScene("GameOver");
+                if (useDieAnimation)
+                    Trigger(playerAnimator, "Die");
             }
 
             else
             {
-                playerAnimator.SetTrigger("Hurt");
+                if (useHurtAnimation)
+                    Trigger(playerAnimator, "Hurt");
             }
         }
 
@@ -349,7 +356,14 @@ public class BattleController : MonoBehaviour
         }
         else if (_state == BattleState.Lost && !string.IsNullOrEmpty(gameOverSceneName))
         {
-            SceneManager.LoadScene(gameOverSceneName);
+            string sceneName = gameOverSceneName;   // défaut : GameOver des coéquipières
+
+            if (BattleContext.Theme != null
+                && !string.IsNullOrEmpty(BattleContext.Theme.gameOverScene))
+                sceneName = BattleContext.Theme.gameOverScene;
+
+            if (!string.IsNullOrEmpty(sceneName))
+                SceneManager.LoadScene(sceneName);
         }
     }
 
@@ -369,5 +383,21 @@ public class BattleController : MonoBehaviour
     {
         if (prefab == null || target == null) return;
         Instantiate(prefab, target.position + effectOffset, Quaternion.identity);
+    }
+
+    private void Trigger(Animator animator, string trigger)
+    {
+        if (animator == null || !animator.enabled || animator.runtimeAnimatorController == null)
+            return;
+
+        foreach (AnimatorControllerParameter parameter in animator.parameters)
+        {
+            if (parameter.name == trigger &&
+                parameter.type == AnimatorControllerParameterType.Trigger)
+            {
+                animator.SetTrigger(trigger);
+                return;
+            }
+        }
     }
 }

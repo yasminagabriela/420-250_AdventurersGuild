@@ -9,10 +9,10 @@ public class HealthManager : MonoBehaviour
     public bool isPlayer = false;
     public event Action<HealthManager> OnDamaged;
     public event Action<HealthManager> OnDied;
-
     static int savedHealth;
     static string savedLevel = "";
 
+    // Réinitialiser les données sauvegardés
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetSaved()
     {
@@ -20,6 +20,7 @@ public class HealthManager : MonoBehaviour
         savedHealth = 0;
     }
 
+    // Initialise la vie du joueur, puis vérifie s'il n'y en a pas une sauvegardée pour ce niveau
     void Awake()
     {
         currentHealth = maxHealth;
@@ -32,9 +33,11 @@ public class HealthManager : MonoBehaviour
         else { savedLevel = level; savedHealth = currentHealth; }
     }
 
+    // Réduit la vie et déclenche l'événement de dégâts ou de mort
     public void TakeDamage(int damage)
     {
         if (currentHealth == 0) return;
+
         currentHealth = Health.ApplyDamage(currentHealth, damage);
         if (isPlayer) savedHealth = currentHealth;
 
@@ -42,9 +45,11 @@ public class HealthManager : MonoBehaviour
         else OnDamaged?.Invoke(this);
     }
 
+    // Restaure la vie sans dépasser le max et sauvegarde la vie du joueur
     public void Heal(int amount)
     {
         if (currentHealth == 0) return;
+
         currentHealth = Health.Heal(currentHealth, amount, maxHealth);
         if (isPlayer) savedHealth = currentHealth;
     }

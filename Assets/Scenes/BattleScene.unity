@@ -1157,7 +1157,6 @@ MonoBehaviour:
   playerAnimator: {fileID: 1453264565}
   potion: {fileID: 11400000, guid: 5d4dded71674e9e49865de7c29002b5d, type: 2}
   attackDamage: 3
-  healAmount: 4
   damageDelay: 0.4
   attackDuration: 0.85
   playerSounds: {fileID: 1453264568}
@@ -1246,10 +1245,10 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0.10937501
-    y: 0
-    width: 0.78125006
-    height: 1
+    x: 0.030729169
+    y: 0.12407407
+    width: 0.13020834
+    height: 0.16666666
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 60

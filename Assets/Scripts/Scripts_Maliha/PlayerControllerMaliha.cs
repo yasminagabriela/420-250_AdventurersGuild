@@ -21,6 +21,9 @@ public class PlayerControllerMaliha : MonoBehaviour
 
     void Awake()
     {
+        if (BattleContext.HasReturnPosition)
+            transform.position = BattleContext.PlayerReturnPosition;
+
         body = GetComponent<Rigidbody2D>();
         body.gravityScale = 0f;
         body.constraints = RigidbodyConstraints2D.FreezeRotation;
@@ -36,10 +39,15 @@ public class PlayerControllerMaliha : MonoBehaviour
 
     void Update()
     {
+        // Lire les touches et animer (chaque image)
         moveInput = MoveAction.ReadValue<Vector2>();
-        transform.Translate(CalculateVelocity(moveInput) * Time.deltaTime);
-
         animator.SetBool("IsMoving", moveInput.sqrMagnitude > 0.01f);
+    }
+
+    void FixedUpdate()
+    {
+        // Déplacer par la physique : le joueur est bloqué par les colliders
+        body.linearVelocity = CalculateVelocity(moveInput);
     }
 
     public Vector2 CalculateVelocity(Vector2 input)

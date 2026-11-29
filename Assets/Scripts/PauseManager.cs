@@ -39,6 +39,8 @@ public class PauseManager : MonoBehaviour
     {
         Time.timeScale = 1f;
         AudioListener.pause = false;
+        IntroManager.introOver = false;
+        NPCInteraction.ResetProgress();
         SceneManager.LoadScene(mainMenuSceneName);
     }
 }
