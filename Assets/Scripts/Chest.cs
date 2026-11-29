@@ -45,7 +45,7 @@ public class Chest : MonoBehaviour
     {
         if (!playerNearby) return;
         if (Inventory.RamassesIds.Contains(chestId)) return;
-        if (!Keyboard.current.eKey.wasPressedThisFrame) return;
+        if (!Keyboard.current.enterKey.wasPressedThisFrame) return;
 
         if (Inventory.RetirerItem(keyItem))
         {
