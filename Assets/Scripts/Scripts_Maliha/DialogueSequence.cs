@@ -39,6 +39,6 @@ public class DialogueSequence
     // Interrompt le dialogue (ex. : le joueur s'éloigne)
     public void Cancel()
     {
-        index = -1;
+        index = lines.Length;
     }
 }
