@@ -2825,7 +2825,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1992057228818725168, guid: 1b9d2a46ef17b9c4484623465a5a8d90, type: 3}
       propertyPath: m_Name
-      value: Prop_Coffre
+      value: Prop_Coffre_1
       objectReference: {fileID: 0}
     - target: {fileID: 2748207506981045181, guid: 1b9d2a46ef17b9c4484623465a5a8d90, type: 3}
       propertyPath: m_LocalPosition.x
@@ -9022,7 +9022,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1992057228818725168, guid: 1b9d2a46ef17b9c4484623465a5a8d90, type: 3}
       propertyPath: m_Name
-      value: Prop_Coffre
+      value: Prop_Coffre_2
       objectReference: {fileID: 0}
     - target: {fileID: 2748207506981045181, guid: 1b9d2a46ef17b9c4484623465a5a8d90, type: 3}
       propertyPath: m_LocalPosition.x
@@ -9352,7 +9352,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1992057228818725168, guid: 1b9d2a46ef17b9c4484623465a5a8d90, type: 3}
       propertyPath: m_Name
-      value: Prop_Coffre
+      value: Prop_Coffre_4
       objectReference: {fileID: 0}
     - target: {fileID: 2748207506981045181, guid: 1b9d2a46ef17b9c4484623465a5a8d90, type: 3}
       propertyPath: m_LocalPosition.x
@@ -10501,7 +10501,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1992057228818725168, guid: 1b9d2a46ef17b9c4484623465a5a8d90, type: 3}
       propertyPath: m_Name
-      value: Prop_Coffre
+      value: Prop_Coffre_3
       objectReference: {fileID: 0}
     - target: {fileID: 2748207506981045181, guid: 1b9d2a46ef17b9c4484623465a5a8d90, type: 3}
       propertyPath: m_LocalPosition.x
