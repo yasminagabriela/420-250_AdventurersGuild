@@ -33,4 +33,24 @@ public class DialogueSequenceTests
         Assert.AreEqual(firstLine, dialogue.CurrentLine,
             "Begin() doit afficher la première ligne.");
     }
+
+    [Test]
+    public void TestNextWhenMoreLinesRemain()
+    {
+        // Arrange
+        const string firstLine = "Bonjour, aventurier !";
+        const string secondLine = "Trouve les clés.";
+        var dialogue = new DialogueSequence(new[] { firstLine, secondLine });
+        dialogue.Begin();
+
+        // Act
+        bool hasNextLine = dialogue.Next();
+
+        // Assert
+        Assert.IsTrue(hasNextLine, "Next() doit réussir quand il reste une ligne.");
+        Assert.AreEqual(secondLine, dialogue.CurrentLine,
+            "Next() doit afficher la ligne suivante.");
+        Assert.IsFalse(dialogue.IsFinished,
+            "Le dialogue ne doit pas être terminé s'il affiche encore une ligne.");
+    }
 }
