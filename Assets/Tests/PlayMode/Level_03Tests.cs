@@ -42,5 +42,13 @@ public class Level_03Tests
         // Assert 
         Assert.IsNotNull(key,
             $"Aucun GameObject actif n'a été trouvé avec le nom {keyName}.");
+
+        // Au départ - la clé est présente sur la carte? 
+        // Act
+        bool keyActiveAtStart = key.activeInHierarchy;
+
+        // Assert (vérification préalable)
+        Assert.IsTrue(keyActiveAtStart,
+            "La clé doit être présente sur la carte avant que le joueur la touche.");
     }
 }
