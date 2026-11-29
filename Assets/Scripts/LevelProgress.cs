@@ -41,11 +41,11 @@ public static class LevelProgress
     /// <summary>"Level_03" -> 3, autre scène -> 0.</summary>
     public static int LevelNumber(string sceneName)
     {
-        if (string.IsNullOrEmpty(sceneName) || !sceneName.StartsWith("Level_")) return 0;
-        return int.TryParse(sceneName.Substring("Level_".Length), out int n) ? n : 0;
+        if (string.IsNullOrEmpty(sceneName) || !sceneName.StartsWith(GameFlow.LevelScenePrefix)) return 0;
+        return int.TryParse(sceneName.Substring(GameFlow.LevelScenePrefix.Length), out int n) ? n : 0;
     }
 
-    public static string SceneName(int level) => $"Level_{level:00}";
+    public static string SceneName(int level) => $"{GameFlow.LevelScenePrefix}{level:00}";
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Init()
