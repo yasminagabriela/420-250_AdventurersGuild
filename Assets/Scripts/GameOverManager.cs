@@ -10,7 +10,7 @@ using UnityEngine.SceneManagement;
 public class GameOverManager : MonoBehaviour
 {
     [Tooltip("Niveau chargé par le bouton Recommencer (et par Rejouer si on ne sait pas d'où on vient).")]
-    [SerializeField] private string firstLevelName = "Level_01";
+    [SerializeField] private string firstLevelName = GameFlow.FirstLevelScene;
 
     [Header("Fond")]
     [Tooltip("SpriteRenderer qui affiche le fond du niveau où le joueur est mort.")]
@@ -56,16 +56,8 @@ public class GameOverManager : MonoBehaviour
     private void PlaySound(BattleTheme theme)
     {
         AudioClip clip = theme != null && theme.gameOverClip != null ? theme.gameOverClip : defaultGameOverClip;
-        if (clip == null) return;
-
         AudioListener.pause = false;   // au cas où le jeu était en pause
-        AudioSource source = GetComponent<AudioSource>();
-        if (source == null) source = gameObject.AddComponent<AudioSource>();
-        source.clip = clip;
-        source.volume = volume;
-        source.loop = loop;
-        source.playOnAwake = false;
-        source.Play();
+        SoundPlayer.Play(gameObject, clip, volume, loop);
     }
 
     // Étire l'image pour qu'elle remplisse tout l'écran de la caméra
@@ -89,34 +81,19 @@ public class GameOverManager : MonoBehaviour
         string level = string.IsNullOrEmpty(BattleContext.ReturnSceneName)
             ? firstLevelName
             : BattleContext.ReturnSceneName;
-        ResetRun();
+        GameFlow.ResetLevelState();   // vie pleine, ennemis revenus, départ du niveau
         SceneManager.LoadScene(level);
     }
 
     /// <summary>Recommence tout le jeu au premier niveau.</summary>
     public void RestartFromBeginning()
     {
-        ResetRun();
+        GameFlow.ResetLevelState();
         SceneManager.LoadScene(firstLevelName);
     }
 
     public void Quit()
     {
-#if UNITY_EDITOR
-        UnityEditor.EditorApplication.isPlaying = false;
-#else
-        Application.Quit();
-#endif
-    }
-
-    // Les ennemis réapparaissent, le joueur repart du début du niveau.
-    // La vie revient au maximum toute seule (HealthManager ne garde pas une vie à 0).
-    private static void ResetRun()
-    {
-        Time.timeScale = 1f;
-        AudioListener.pause = false;
-        BattleContext.DefeatedEnemies.Clear();
-        BattleContext.HasReturnPosition = false;
-        BattleContext.IgnoreBattlesUntil = 0f;
+        GameFlow.Quit();
     }
 }
