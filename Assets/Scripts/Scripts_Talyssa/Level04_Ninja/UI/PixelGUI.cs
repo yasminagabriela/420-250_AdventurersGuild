@@ -3,7 +3,8 @@ using UnityEngine;
 namespace AdventurersGuild
 {
     /// <summary>
-    /// Petites aides pour dessiner des fenêtres bleues façon Final Fantasy 1 avec OnGUI.
+    /// Petites aides pour dessiner des fenêtres bleues façon Final Fantasy 1 avec OnGUI
+    /// (utilisé par la boîte de dialogue et la bulle "E"). Le HUD, lui, utilise TextMeshPro.
     /// Tout est exprimé dans une résolution virtuelle de 640x360, puis mis à l'échelle
     /// (le texte reste net car on agrandit la taille de police plutôt que de zoomer).
     /// </summary>
@@ -15,11 +16,9 @@ namespace AdventurersGuild
         public static readonly Color WindowBottom = new Color32(10, 20, 80, 235);
         public static readonly Color Border = new Color32(240, 240, 255, 255);
         public static readonly Color TextColor = new Color32(255, 255, 255, 255);
-        public static readonly Color Disabled = new Color32(130, 130, 160, 255);
         public static readonly Color Highlight = new Color32(255, 230, 120, 255);
-        public static readonly Color HpColor = new Color32(90, 230, 140, 255);
-        public static readonly Color HpLow = new Color32(240, 80, 90, 255);
-        public static readonly Color MpColor = new Color32(110, 170, 255, 255);
+
+        private const int GradientSteps = 32;
 
         private static Texture2D _white;
         private static Texture2D _gradient;
@@ -48,9 +47,9 @@ namespace AdventurersGuild
             {
                 if (_gradient == null)
                 {
-                    _gradient = new Texture2D(1, 32) { hideFlags = HideFlags.HideAndDontSave, wrapMode = TextureWrapMode.Clamp };
-                    for (int y = 0; y < 32; y++)
-                        _gradient.SetPixel(0, y, Color.Lerp(WindowBottom, WindowTop, y / 31f));
+                    _gradient = new Texture2D(1, GradientSteps) { hideFlags = HideFlags.HideAndDontSave, wrapMode = TextureWrapMode.Clamp };
+                    for (int y = 0; y < GradientSteps; y++)
+                        _gradient.SetPixel(0, y, Color.Lerp(WindowBottom, WindowTop, y / (GradientSteps - 1f)));
                     _gradient.Apply();
                 }
                 return _gradient;
@@ -98,12 +97,6 @@ namespace AdventurersGuild
             }
             _label.normal.textColor = color ?? TextColor;
             GUI.Label(r, text, _label);
-        }
-
-        public static void Bar(Rect v, float ratio, Color fill)
-        {
-            Fill(v, new Color(0, 0, 0, 0.6f));
-            Fill(new Rect(v.x + 1, v.y + 1, (v.width - 2) * Mathf.Clamp01(ratio), v.height - 2), fill);
         }
 
         /// <summary>Position écran (virtuelle) d'un point du monde, pour placer du texte au-dessus d'un sprite.</summary>
