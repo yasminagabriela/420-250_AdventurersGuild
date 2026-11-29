@@ -74,4 +74,23 @@ public class DialogueSequenceTests
         Assert.IsNull(dialogue.CurrentLine,
             "Aucune ligne ne doit être affichée une fois le dialogue terminé.");
     }
+
+    [Test]
+    public void TestNextWhenNotStarted()
+    {
+        // Arrange
+        const string firstLine = "Bonjour, aventurer !";
+        var dialogue = new DialogueSequence(new[] { firstLine });
+
+        // Act
+        bool hasNextLine = dialogue.Next();
+
+        // Assert
+        Assert.IsFalse(hasNextLine,
+            "Next() ne doit rien faire si le dialogue n'a pas commencé.");
+        Assert.IsFalse(dialogue.IsActive,
+            "Le dialogue ne doit pas devenir actif sans Begin().");
+        Assert.IsNull(dialogue.CurrentLine,
+            "Aucune ligne ne doit être affichée avant Begin().");
+    }
 }
