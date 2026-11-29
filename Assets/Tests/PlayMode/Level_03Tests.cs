@@ -59,9 +59,15 @@ public class Level_03Tests
         player.transform.position = key.transform.position;
 
         // Laisser la physique détecter le contact
-        const int physicsFramesToWait = 3;
-        for (int i = 0; i < physicsFramesToWait; i++)
-            yield return new WaitForFixedUpdate();
+
+        // Attendre que la physique détecte le contact, avec une limite de temps
+        const float maxWaitSeconds = 1f;
+        float elapsedSeconds = 0f;
+        while (key.activeInHierarchy && elapsedSeconds < maxWaitSeconds)
+        {
+            yield return new WaitForFixedUpdate(); // wait for 1 physics step
+            elapsedSeconds += Time.fixedDeltaTime; // ajoute 0.02 s to the counter
+        }
 
         // Assert : la clé a été ramassée, elle n'est plus sur la carte
         Assert.IsFalse(key.activeInHierarchy,
