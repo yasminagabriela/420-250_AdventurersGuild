@@ -20,10 +20,15 @@ public class VictoryManager : MonoBehaviour
 
     public void RestartGame()
     {
+        // Nouvelle partie : efface tout ce qui vient de la partie précédente
         Time.timeScale = 1f;
         IntroManager.introOver = false;
-        BattleContext.DefeatedEnemies.Clear();     // les ennemis reviennent
+        NPCInteraction.ResetProgress();
         BattleContext.HasReturnPosition = false;   // le joueur repart du début
+        BattleContext.DefeatedEnemies.Clear();     // les ennemis reviennent
+        BattleContext.IgnoreBattlesUntil = 0f;
+        Inventory.Vider();                         // les clés reviennent sur la carte
+
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
