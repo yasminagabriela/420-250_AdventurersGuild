@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 namespace AdventurersGuild
 {
@@ -9,6 +8,9 @@ namespace AdventurersGuild
     /// </summary>
     public class TreasureChest : Interactable
     {
+        private const string OpeningLine = "Tu ouvres le coffre...";
+        private const string InventoryFullLine = "Ton inventaire est plein ! Reviens plus tard.";
+
         [SerializeField] private SpriteRenderer spriteRenderer;
         [SerializeField] private Sprite closedSprite;
         [SerializeField] private Sprite openSprite;
@@ -23,17 +25,27 @@ namespace AdventurersGuild
         [SerializeField] private AudioClip openSound;
         [Range(0f, 1f)][SerializeField] private float volume = 0.8f;
 
-        private string Flag => $"chest:{SceneManager.GetActiveScene().name}:{name}";
-        private bool IsOpened => UsedFlags.Contains(Flag);
+        private string OpenedFlag => StoryFlags.For("chest", name);
+
+        private bool IsOpened => StoryFlags.Has(OpenedFlag);
+
+        protected override bool CanInteract => !IsOpened;
+
+        /// <summary>Message affiché quand on trouve les objets, ex. "Tu trouves 2 Potions !".</summary>
+        public static string FormatFoundMessage(string itemName, int count)
+        {
+            return count > 1
+                ? $"Tu trouves {count} {itemName}s !"
+                : $"Tu trouves 1 {itemName} !";
+        }
 
         protected override void Start()
         {
             base.Start();
-            if (spriteRenderer == null) spriteRenderer = GetComponent<SpriteRenderer>();
-            spriteRenderer.sprite = IsOpened ? openSprite : closedSprite;
+            if (spriteRenderer == null)
+                spriteRenderer = GetComponent<SpriteRenderer>();
+            ShowSprite();
         }
-
-        protected override bool CanInteract => !IsOpened;
 
         protected override void Interact()
         {
@@ -46,17 +58,26 @@ namespace AdventurersGuild
             // Inventaire plein : le coffre reste fermé, on pourra revenir
             if (!Inventory.AjouterItem(item, itemCount))
             {
-                DialogueBox.Show("", new[] { "Tu ouvres le coffre...", "Ton inventaire est plein ! Reviens plus tard." });
+                DialogueBox.Show("", new[] { OpeningLine, InventoryFullLine });
                 return;
             }
 
-            UsedFlags.Add(Flag);
-            spriteRenderer.sprite = openSprite;
-            PlayOpenSound();
+            Open();
+            DialogueBox.Show("", new[] { OpeningLine, FormatFoundMessage(ItemName, itemCount) });
+        }
 
-            string nom = string.IsNullOrEmpty(item.itemName) ? item.name : item.itemName;
-            string quoi = itemCount > 1 ? $"{itemCount} {nom}s" : $"1 {nom}";
-            DialogueBox.Show("", new[] { "Tu ouvres le coffre...", $"Tu trouves {quoi} !" });
+        private string ItemName => string.IsNullOrEmpty(item.itemName) ? item.name : item.itemName;
+
+        private void Open()
+        {
+            StoryFlags.Set(OpenedFlag);
+            ShowSprite();
+            PlayOpenSound();
+        }
+
+        private void ShowSprite()
+        {
+            spriteRenderer.sprite = IsOpened ? openSprite : closedSprite;
         }
 
         private void PlayOpenSound()
