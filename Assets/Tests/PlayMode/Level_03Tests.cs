@@ -20,5 +20,27 @@ public class Level_03Tests
 
         // Assert
         Assert.IsTrue(scene.isLoaded, "La scène Level_03 n'est pas chargée.");
+
+        // Trouver le joueur
+        // Arrange
+        const string playerName = "Player";
+
+        // Act
+        GameObject player = GameObject.Find(playerName);
+
+        // Assert 
+        Assert.IsNotNull(player,
+            $"Aucun GameObject actif n'a été trouvé avec le nom {playerName}.");
+
+        // Trouver une clé
+        // Arrange
+        const string keyName = "Key";
+
+        // Act
+        GameObject key = GameObject.Find(keyName);
+
+        // Assert 
+        Assert.IsNotNull(key,
+            $"Aucun GameObject actif n'a été trouvé avec le nom {keyName}.");
     }
 }
