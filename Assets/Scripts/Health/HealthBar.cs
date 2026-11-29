@@ -8,6 +8,7 @@ public class HealthBar : MonoBehaviour
     [SerializeField] private Image image;
     [SerializeField] private Sprite[] sprites;
 
+    // Trouver automatiquement le joueur s'il n'y a aucune cible assignée
     private void Start()
     {
         if (target == null)
@@ -17,6 +18,7 @@ public class HealthBar : MonoBehaviour
         }
     }
 
+    // Afficher la barre de vie du joueur selon son niveau de vie
     private void Update()
     {
         if (target == null) return;
