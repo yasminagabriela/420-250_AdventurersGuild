@@ -6,6 +6,13 @@ using UnityEngine.TestTools;
 
 public class Level_03Tests
 {
+    // NUnit method that runs after each tests + cleans up after each test, putting things back in place when everything's done.
+    [TearDown]
+    public void TearDown()
+    {
+        // Remettre le temps normal après chaque test, même si le test échoue
+        Time.timeScale = 1f;
+    }
     [UnityTest]
     [MaxTime(5000)]
     public IEnumerator TestKeyDisappearsWhenPlayerTouchesIt()
