@@ -19,9 +19,15 @@ public class VictoryManager : MonoBehaviour
 
     public void RestartGame()
     {
+        Time.timeScale = 1f;
         IntroManager.introOver = false;
         NPCInteraction.ResetProgress();
+        BattleContext.HasReturnPosition = false;
+        BattleContext.DefeatedEnemies.Clear();
+        BattleContext.IgnoreBattlesUntil = 0f;
+        Inventory.Vider();
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+
     }
 
     public void NextLevel()
