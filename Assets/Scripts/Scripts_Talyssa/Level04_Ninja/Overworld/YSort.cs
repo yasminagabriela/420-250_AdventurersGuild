@@ -9,26 +9,35 @@ namespace AdventurersGuild
     [RequireComponent(typeof(SpriteRenderer))]
     public class YSort : MonoBehaviour
     {
+        private const float OrdersPerUnit = 10f;   // 10 ordres d'affichage par unité de hauteur
+
         [SerializeField] private int baseOrder = 1000;
         [SerializeField] private float yOffset;
         [SerializeField] private bool isStatic;
 
-        private SpriteRenderer _sr;
+        private SpriteRenderer _spriteRenderer;
+
+        /// <summary>Ordre d'affichage : plus y est bas, plus le nombre est grand (devant).</summary>
+        public static int ComputeOrder(int baseOrder, float y, float yOffset)
+        {
+            return baseOrder - Mathf.RoundToInt((y + yOffset) * OrdersPerUnit);
+        }
 
         private void Awake()
         {
-            _sr = GetComponent<SpriteRenderer>();
-            Apply();
+            _spriteRenderer = GetComponent<SpriteRenderer>();
+            ApplyOrder();
         }
 
         private void LateUpdate()
         {
-            if (!isStatic) Apply();
+            if (!isStatic)
+                ApplyOrder();
         }
 
-        private void Apply()
+        private void ApplyOrder()
         {
-            _sr.sortingOrder = baseOrder - Mathf.RoundToInt((transform.position.y + yOffset) * 10f);
+            _spriteRenderer.sortingOrder = ComputeOrder(baseOrder, transform.position.y, yOffset);
         }
     }
 }
