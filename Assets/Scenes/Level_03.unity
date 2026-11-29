@@ -8851,7 +8851,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1363572202}
         m_TargetAssemblyTypeName: PauseManager, GameScripts
-        m_MethodName: Pause
+        m_MethodName: GoToMainMenu
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
