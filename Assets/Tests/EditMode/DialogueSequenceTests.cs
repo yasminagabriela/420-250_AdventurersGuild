@@ -93,4 +93,25 @@ public class DialogueSequenceTests
         Assert.IsNull(dialogue.CurrentLine,
             "Aucune ligne ne doit être affichée avant Begin().");
     }
+
+    [Test]
+    public void TestCancelWhenDialogueIsActive()
+    {
+        // Arrange
+        const string firstLine = "Bonjour, aventurer !";
+        const string secondLine = "Trouve les clés.";
+        var dialogue = new DialogueSequence(new[] { firstLine, secondLine });
+        dialogue.Begin();
+
+        // Act
+        dialogue.Cancel();
+
+        // Assert
+        Assert.IsFalse(dialogue.IsActive,
+            "Le dialogue ne doit plus être actif après Cancel().");
+        Assert.IsFalse(dialogue.IsFinished,
+            "Interrompre le dialogue ne doit pas le marquer comme terminé.");
+        Assert.IsNull(dialogue.CurrentLine,
+            "Aucune ligne ne doit être affichée après Cancel().");
+    }
 }
