@@ -1,30 +1,61 @@
+using TMPro;
 using UnityEngine;
 
 namespace AdventurersGuild
 {
     /// <summary>
-    /// Titre du niveau + objectif pendant l'exploration (issue #6).
-    /// Les PV sont affichés par le HealthBar de l'équipe.
+    /// HUD du niveau 4 (uGUI + TextMeshPro, comme au cours 20) :
+    /// le titre du niveau au début, puis l'objectif actuel en bas de l'écran.
+    /// Les PV sont affichés par la HealthBarUI de l'équipe.
     /// </summary>
     public class OverworldHud : MonoBehaviour
     {
+        [Header("Textes (TextMeshPro dans le Canvas)")]
+        [SerializeField] private TMP_Text titleText;
+        [SerializeField] private TMP_Text objectiveText;
+
+        [Header("Titre du niveau")]
         [SerializeField] private string levelTitle = "Niveau 4 — La Forêt Lumineuse";
-        [SerializeField] private string objective = "Objectif : vaincre la sirène de l'étang et rejoindre la fée.";
-        [SerializeField] private string bossEnemyId = "sirene_boss";
-        [SerializeField] private string objectiveAfterBoss = "Objectif : parler à la fée sur l'île de l'arbre rose.";
         [SerializeField] private float titleDuration = 4f;
 
-        private void OnGUI()
+        [Header("Objectifs")]
+        [SerializeField] private ObjectiveTracker objectives;
+        [SerializeField] private ObjectiveTexts texts = new ObjectiveTexts();
+
+        private float _titleHideTime;
+
+        private void Start()
         {
-            // Rien pendant un dialogue ou quand le jeu est en pause (menu Paused)
-            if (DialogueBox.IsOpen || Time.timeScale == 0f) return;
+            ShowTitle();
+        }
 
-            float vw = PixelGUI.VirtualWidth;
-            if (Time.timeSinceLevelLoad < titleDuration && !BattleContext.HasReturnPosition)
-                PixelGUI.Text(new Rect(0, 120, vw, 30), levelTitle, 20, PixelGUI.Highlight, TextAnchor.MiddleCenter);
+        private void Update()
+        {
+            bool hudVisible = !DialogueBox.IsOpen && Time.timeScale > 0f;   // caché pendant dialogue / pause / victoire
+            UpdateTitle(hudVisible);
+            UpdateObjective(hudVisible);
+        }
 
-            string obj = BattleContext.DefeatedEnemies.Contains(bossEnemyId) ? objectiveAfterBoss : objective;
-            PixelGUI.Text(new Rect(10, PixelGUI.VirtualHeight - 22, vw - 20, 16), obj, 10, PixelGUI.Disabled, TextAnchor.LowerLeft);
+        // Le titre s'affiche seulement quand on arrive dans le niveau (pas au retour d'un combat).
+        private void ShowTitle()
+        {
+            if (titleText == null) return;
+            titleText.text = levelTitle;
+            _titleHideTime = BattleContext.HasReturnPosition ? 0f : Time.time + titleDuration;
+        }
+
+        private void UpdateTitle(bool hudVisible)
+        {
+            if (titleText != null)
+                titleText.enabled = hudVisible && Time.time < _titleHideTime;
+        }
+
+        private void UpdateObjective(bool hudVisible)
+        {
+            if (objectiveText == null || objectives == null) return;
+
+            objectiveText.enabled = hudVisible;
+            objectiveText.text = texts.For(objectives.CurrentStep, objectives.DefeatedEnemies, objectives.TotalEnemies);
         }
     }
 }
