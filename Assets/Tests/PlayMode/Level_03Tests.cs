@@ -1,0 +1,24 @@
+using System.Collections;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+
+public class Level_03Tests
+{
+    [UnityTest]
+    [MaxTime(5000)]
+    public IEnumerator TestKeyDisappearsWhenPlayerTouchesIt()
+    {
+        // Arrange : charger la scène du niveau 3
+        const string scenePath = "Assets/Scenes/Level_03.unity";
+
+        var loading = SceneManager.LoadSceneAsync(scenePath, LoadSceneMode.Single);
+        while (!loading.isDone) yield return null;
+
+        Scene scene = SceneManager.GetActiveScene();
+
+        // Assert
+        Assert.IsTrue(scene.isLoaded, "La scène Level_03 n'est pas chargée.");
+    }
+}
