@@ -6,53 +6,52 @@ using UnityEngine.SceneManagement;
 /// Au lancement : le joueur apparaît ici.
 /// Au retour d'un combat : il revient là où il était.
 /// </summary>
-[DefaultExecutionOrder(-100)]
+[DefaultExecutionOrder(-100)]   // avant les autres scripts : le joueur est déjà placé quand ils démarrent
 public class SpawnPoint : MonoBehaviour
 {
-    [SerializeField] private Transform player;
+    private const string PlayerTag = "Player";
+    private const float GizmoRadius = 0.4f;
 
-    // Exécuté une seule fois au début de chaque Play :
-    // efface les vieilles valeurs de combat restées en mémoire.
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void ResetBattleMemory()
-    {
-        BattleContext.HasReturnPosition = false;
-        BattleContext.PlayerReturnPosition = Vector3.zero;
-        BattleContext.ReturnSceneName = null;
-        BattleContext.EnemyId = null;
-        BattleContext.TriggerGraceSeconds = 0f;
-        BattleContext.DefeatedEnemies.Clear();
-    }
+    [SerializeField] private Transform player;
 
     private void Awake()
     {
         if (player == null)
-        {
-            GameObject p = GameObject.FindGameObjectWithTag("Player");
-            if (p != null) player = p.transform;
-        }
+            player = FindPlayer();
         if (player == null) return;
 
-        string scene = SceneManager.GetActiveScene().name;
-        bool retourCombat = BattleContext.HasReturnPosition && BattleContext.ReturnSceneName == scene;
+        bool returningFromBattle = IsReturningFromBattle(SceneManager.GetActiveScene().name);
+        if (!returningFromBattle)
+            BattleContext.HasReturnPosition = false;   // position d'une autre scène : on l'ignore
 
-        // Position de retour d'une autre scène -> on l'ignore
-        if (BattleContext.HasReturnPosition && !retourCombat)
-            BattleContext.HasReturnPosition = false;
+        MovePlayerTo(returningFromBattle ? BattleContext.PlayerReturnPosition : transform.position);
+    }
 
-        Vector3 pos = retourCombat ? BattleContext.PlayerReturnPosition : transform.position;
-        pos.z = 0f;
-        player.position = pos;
+    private static Transform FindPlayer()
+    {
+        GameObject found = GameObject.FindGameObjectWithTag(PlayerTag);
+        return found != null ? found.transform : null;
+    }
 
-        Rigidbody2D rb = player.GetComponent<Rigidbody2D>();
-        if (rb != null) rb.position = pos;
+    private static bool IsReturningFromBattle(string sceneName)
+    {
+        return BattleContext.HasReturnPosition && BattleContext.ReturnSceneName == sceneName;
+    }
 
-        Debug.Log($"[SpawnPoint] Joueur placé en {pos} (retour de combat : {retourCombat})");
+    private void MovePlayerTo(Vector3 position)
+    {
+        position.z = 0f;
+        player.position = position;
+
+        // Le Rigidbody2D doit aussi être déplacé, sinon la physique remet l'ancienne position
+        Rigidbody2D body = player.GetComponent<Rigidbody2D>();
+        if (body != null)
+            body.position = position;
     }
 
     private void OnDrawGizmos()
     {
         Gizmos.color = Color.green;
-        Gizmos.DrawWireSphere(transform.position, 0.4f);
+        Gizmos.DrawWireSphere(transform.position, GizmoRadius);
     }
 }
