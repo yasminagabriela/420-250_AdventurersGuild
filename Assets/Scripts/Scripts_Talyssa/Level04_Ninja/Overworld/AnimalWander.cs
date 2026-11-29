@@ -9,6 +9,11 @@ namespace AdventurersGuild
     /// </summary>
     public class AnimalWander : MonoBehaviour
     {
+        private const float FleeSpeedMultiplier = 1.8f;
+        private const float ScaredPauseSeconds = 0.05f;
+        private const int MaxRandomTries = 6;
+        private const float ArrivedDistanceSqr = 0.0001f;
+
         [SerializeField] private int wanderRadius = 3;
         [SerializeField] private float moveSpeed = 2.5f;
         [SerializeField] private Vector2 pauseRange = new Vector2(0.8f, 2.5f);
@@ -17,56 +22,93 @@ namespace AdventurersGuild
         [SerializeField] private SpriteRenderer spriteRenderer;
         [SerializeField] private SpriteFlipbook flipbook;
 
-        private static readonly Vector3Int[] Directions = { Vector3Int.up, Vector3Int.down, Vector3Int.left, Vector3Int.right };
+        private static readonly Vector3Int[] Directions =
+        {
+            Vector3Int.up, Vector3Int.down, Vector3Int.left, Vector3Int.right
+        };
+
         private Vector3Int _home;
         private Vector3Int _cell;
         private Transform _player;
+
+        /// <summary>Vrai si la case est dans le carré de promenade autour de la maison.</summary>
+        public static bool IsInsideZone(Vector3Int cell, Vector3Int home, int radius)
+        {
+            return Mathf.Abs(cell.x - home.x) <= radius && Mathf.Abs(cell.y - home.y) <= radius;
+        }
 
         private IEnumerator Start()
         {
             yield return null; // laisser WalkableMap s'initialiser
             WalkableMap map = WalkableMap.Instance;
             if (map == null) yield break;
-            GameObject p = GameObject.FindGameObjectWithTag("Player");
-            if (p != null) _player = p.transform;
 
+            _player = PlayerLocator.FindTransform();
+            SnapToCell(map);
+            yield return WanderForever(map);
+        }
+
+        private void SnapToCell(WalkableMap map)
+        {
             _home = _cell = map.WorldToCell(transform.position);
             transform.position = map.CellCenter(_cell);
+        }
 
+        private IEnumerator WanderForever(WalkableMap map)
+        {
             while (true)
             {
-                Vector3Int next = ChooseNext(map);
-                if (next != _cell) yield return MoveTo(map, next);
-                bool scared = IsPlayerClose();
-                yield return new WaitForSeconds(scared ? 0.05f : Random.Range(pauseRange.x, pauseRange.y));
+                Vector3Int next = ChooseNextCell(map);
+                if (next != _cell)
+                    yield return MoveTo(map, next);
+                yield return new WaitForSeconds(NextPauseDuration());
             }
         }
 
-        private bool IsPlayerClose() =>
-            fleeFromPlayer && _player != null && Vector2.Distance(_player.position, transform.position) < fleeDistance;
+        private bool IsPlayerClose =>
+            fleeFromPlayer && _player != null
+            && Vector2.Distance(_player.position, transform.position) < fleeDistance;
 
-        private Vector3Int ChooseNext(WalkableMap map)
+        private float CurrentSpeed => IsPlayerClose ? moveSpeed * FleeSpeedMultiplier : moveSpeed;
+
+        private float NextPauseDuration()
         {
-            if (IsPlayerClose())
-            {
-                // fuir : la direction qui éloigne le plus du joueur
-                Vector3Int best = _cell;
-                float bestDist = Vector2.Distance(_player.position, transform.position);
-                foreach (Vector3Int d in Directions)
-                {
-                    Vector3Int c = _cell + d;
-                    if (!map.IsWalkable(c)) continue;
-                    float dist = Vector2.Distance(_player.position, map.CellCenter(c));
-                    if (dist > bestDist) { bestDist = dist; best = c; }
-                }
-                return best;
-            }
+            return IsPlayerClose ? ScaredPauseSeconds : Random.Range(pauseRange.x, pauseRange.y);
+        }
 
-            for (int tries = 0; tries < 6; tries++)
+        private Vector3Int ChooseNextCell(WalkableMap map)
+        {
+            return IsPlayerClose ? ChooseFleeCell(map) : ChooseRandomCell(map);
+        }
+
+        // Fuir : la case voisine qui éloigne le plus du joueur.
+        private Vector3Int ChooseFleeCell(WalkableMap map)
+        {
+            Vector3Int best = _cell;
+            float bestDistance = Vector2.Distance(_player.position, transform.position);
+            foreach (Vector3Int direction in Directions)
             {
-                Vector3Int c = _cell + Directions[Random.Range(0, Directions.Length)];
-                bool inRange = Mathf.Abs(c.x - _home.x) <= wanderRadius && Mathf.Abs(c.y - _home.y) <= wanderRadius;
-                if (inRange && map.IsWalkable(c)) return c;
+                Vector3Int cell = _cell + direction;
+                if (!map.IsWalkable(cell)) continue;
+
+                float distance = Vector2.Distance(_player.position, map.CellCenter(cell));
+                if (distance > bestDistance)
+                {
+                    bestDistance = distance;
+                    best = cell;
+                }
+            }
+            return best;
+        }
+
+        // Se promener : une case voisine au hasard, marchable et pas trop loin de la maison.
+        private Vector3Int ChooseRandomCell(WalkableMap map)
+        {
+            for (int tries = 0; tries < MaxRandomTries; tries++)
+            {
+                Vector3Int cell = _cell + Directions[Random.Range(0, Directions.Length)];
+                if (IsInsideZone(cell, _home, wanderRadius) && map.IsWalkable(cell))
+                    return cell;
             }
             return _cell;
         }
@@ -74,16 +116,29 @@ namespace AdventurersGuild
         private IEnumerator MoveTo(WalkableMap map, Vector3Int next)
         {
             Vector3 target = map.CellCenter(next);
-            if (spriteRenderer != null && next.x != _cell.x) spriteRenderer.flipX = next.x < _cell.x;
-            if (flipbook != null) flipbook.Moving = true;
-            float speed = IsPlayerClose() ? moveSpeed * 1.8f : moveSpeed;
-            while ((transform.position - target).sqrMagnitude > 0.0001f)
+            FaceTowards(next);
+            SetWalking(true);
+
+            while ((transform.position - target).sqrMagnitude > ArrivedDistanceSqr)
             {
-                transform.position = Vector3.MoveTowards(transform.position, target, speed * Time.deltaTime);
+                transform.position = Vector3.MoveTowards(transform.position, target, CurrentSpeed * Time.deltaTime);
                 yield return null;
             }
+
             _cell = next;
-            if (flipbook != null) flipbook.Moving = false;
+            SetWalking(false);
+        }
+
+        private void FaceTowards(Vector3Int next)
+        {
+            if (spriteRenderer != null && next.x != _cell.x)
+                spriteRenderer.flipX = next.x < _cell.x;
+        }
+
+        private void SetWalking(bool walking)
+        {
+            if (flipbook != null)
+                flipbook.Moving = walking;
         }
     }
 }
