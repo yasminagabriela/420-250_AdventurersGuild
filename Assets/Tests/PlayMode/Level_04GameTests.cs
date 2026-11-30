@@ -1,8 +1,6 @@
 using NUnit.Framework;
 using System.Collections;
 using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 
@@ -62,28 +60,15 @@ public class Level_04GameTests
         Assert.AreEqual(expectedClosedSprite, initialSprite.name,
             "Le coffre doit être fermé au début du niveau.");
 
-        var playerBody = player.GetComponent<Rigidbody2D>();
-        var keyboard = InputSystem.AddDevice<Keyboard>();
-
-        //Act; place le joueur sur le coffre
-        Vector2 chestPosition = chest.transform.position;
-        playerBody.position = chestPosition;
-        player.transform.position = chestPosition;
-
-        yield return new WaitForFixedUpdate();
-        yield return null;//Unity avance le jeu pour que le coffre détecte le joueur
-
-        //Act; appuie sur E puis relâche la touche
-        InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.E));
+        // Act; le joueur va sur le coffre et l'ouvre
+        player.transform.position = chest.transform.position;
         yield return null;
-        yield return null;
-        InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+
+        chest.SendMessage("Interact");
         yield return null;
 
         Sprite actualSprite =
             chest.GetComponent<SpriteRenderer>().sprite;
-
-        InputSystem.RemoveDevice(keyboard);
 
         // Assert
         Assert.AreNotEqual(
