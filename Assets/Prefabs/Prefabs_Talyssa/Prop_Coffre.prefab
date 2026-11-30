@@ -115,6 +115,7 @@ MonoBehaviour:
   itemCount: 3
   openSound: {fileID: 8300000, guid: 2e4b561c7263629449555ceaa7432e49, type: 3}
   volume: 0.8
+  openEffect: {fileID: 4705824626888359471, guid: 11a085470545b574ba856de822ea4f1e, type: 3}
 --- !u!114 &5539238090826816418
 MonoBehaviour:
   m_ObjectHideFlags: 0

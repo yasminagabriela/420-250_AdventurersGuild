@@ -21,9 +21,13 @@ namespace AdventurersGuild
         [Tooltip("Combien d'objets.")]
         [SerializeField] private int itemCount = 2;
 
+
         [Header("Son (BF-17)")]
         [SerializeField] private AudioClip openSound;
         [Range(0f, 1f)][SerializeField] private float volume = 0.8f;
+
+        [Header("Effet spécial")]
+        [SerializeField] private ParticleSystem openEffect;   // prefab ChestSparkle
 
         private string OpenedFlag => StoryFlags.For("chest", name);
 
@@ -73,6 +77,7 @@ namespace AdventurersGuild
             StoryFlags.Set(OpenedFlag);
             ShowSprite();
             PlayOpenSound();
+            PlayOpenEffect();
         }
 
         private void ShowSprite()
@@ -86,6 +91,13 @@ namespace AdventurersGuild
             // joué à la position de la caméra (là où est l'Audio Listener) -> volume plein
             Vector3 where = Camera.main != null ? Camera.main.transform.position : transform.position;
             AudioSource.PlayClipAtPoint(openSound, where, volume);
+        }
+
+        private void PlayOpenEffect()
+        {
+            if (openEffect == null) return;
+            // Objet séparé (pas un enfant du coffre) : il se détruit tout seul grâce à Stop Action = Destroy
+            Instantiate(openEffect, transform.position, Quaternion.identity);
         }
     }
 }
