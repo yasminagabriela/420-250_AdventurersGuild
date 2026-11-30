@@ -68,6 +68,8 @@ public class VictoryManager : MonoBehaviour
     public void NextLevel()
     {
         Time.timeScale = 1f;
+        Inventory.Vider();
+
         int next = SceneManager.GetActiveScene().buildIndex + 1;
         string path = next < SceneManager.sceneCountInBuildSettings
             ? SceneUtility.GetScenePathByBuildIndex(next)
