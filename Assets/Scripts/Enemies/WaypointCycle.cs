@@ -15,7 +15,7 @@ public class WaypointCycle {
 
         if (_pingPong)
         {
-            if (_index + _step >= _count || _index + _step < 0)
+            if (_index + _step >= _count /* FAUTE VOLONTAIRE : plus de demi-tour au waypoint 0 */)
                 _step = -_step;
             _index += _step;
         }
