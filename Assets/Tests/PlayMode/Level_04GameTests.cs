@@ -56,6 +56,12 @@ public class Level_04GameTests
         Sprite initialSprite =
             chest.GetComponent<SpriteRenderer>().sprite;
 
+        //Le coffre doit être fermé au début du niveau
+        const string expectedClosedSprite = "coffre_ferme";
+        Assert.IsNotNull(initialSprite, $"Le coffre {chest.name} n'a pas de sprite au début.");
+        Assert.AreEqual(expectedClosedSprite, initialSprite.name,
+            "Le coffre doit être fermé au début du niveau.");
+
         var playerBody = player.GetComponent<Rigidbody2D>();
         var keyboard = InputSystem.AddDevice<Keyboard>();
 
@@ -85,5 +91,12 @@ public class Level_04GameTests
             actualSprite,
             $"Aucun effet d'ouverture n'a été observé sur le coffre {chest.name}."
         );
+
+        //Renforcement : un sprite vide ou le mauvais sprite ne doit pas passer
+        const string expectedOpenSprite = "coffre_ouvert";
+        Assert.IsNotNull(actualSprite,
+            $"Le coffre {chest.name} n'a plus de sprite après l'ouverture.");
+        Assert.AreEqual(expectedOpenSprite, actualSprite.name,
+            $"Le coffre {chest.name} doit afficher le sprite {expectedOpenSprite}.");
     }
 }
