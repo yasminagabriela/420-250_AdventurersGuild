@@ -514,7 +514,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4819392068026825079, guid: e33a35bbd8b03ab44a175a4c440a4e3d, type: 3}
       propertyPath: m_TagString
-      value: Ennemi
+      value: Untagged
       objectReference: {fileID: 0}
     - target: {fileID: 4946309882436091776, guid: e33a35bbd8b03ab44a175a4c440a4e3d, type: 3}
       propertyPath: m_LocalPosition.x
@@ -16586,7 +16586,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4819392068026825079, guid: e33a35bbd8b03ab44a175a4c440a4e3d, type: 3}
       propertyPath: m_TagString
-      value: Ennemi
+      value: Untagged
       objectReference: {fileID: 0}
     - target: {fileID: 4946309882436091776, guid: e33a35bbd8b03ab44a175a4c440a4e3d, type: 3}
       propertyPath: m_LocalPosition.x
@@ -17820,7 +17820,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4819392068026825079, guid: e33a35bbd8b03ab44a175a4c440a4e3d, type: 3}
       propertyPath: m_TagString
-      value: Ennemi
+      value: Untagged
       objectReference: {fileID: 0}
     - target: {fileID: 4946309882436091776, guid: e33a35bbd8b03ab44a175a4c440a4e3d, type: 3}
       propertyPath: m_LocalPosition.x
