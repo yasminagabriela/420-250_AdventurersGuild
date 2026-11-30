@@ -20,7 +20,11 @@ MonoBehaviour:
   maxHealth: 10
   attackDamage: 2
   clips:
-  - {fileID: 8300000, guid: eaf2f6267aede6944a744959a070ce58, type: 3}
+  - {fileID: 8300000, guid: 2b6560c3f1714c648b2e68f987655f88, type: 3}
+  - {fileID: 8300000, guid: 699b36a79366c9e4eafe39f341652c14, type: 3}
+  - {fileID: 8300000, guid: c4456101c52d8634c8899cac41dd49c3, type: 3}
+  - {fileID: 8300000, guid: 9ca2a007741d86147bcd228ba51270cb, type: 3}
+  - {fileID: 8300000, guid: ff2a1e31fea65db4fb82972c1fe937d1, type: 3}
   volume: 0.5
   battleScale: 2
   battleOffset: {x: 2, y: 0}

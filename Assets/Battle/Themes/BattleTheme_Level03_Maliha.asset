@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: BattleTheme_Level03_Maliha
   m_EditorClassIdentifier: GameScripts::BattleTheme
   background: {fileID: 450828795633703118, guid: 75ddc1a841579c44bb86ed46f70dfe86, type: 3}
+  gameOverBackground: {fileID: 0}
   playerAnimator: {fileID: 9100000, guid: 43cfdce4de52d984c82dddbe9f628d03, type: 2}
   playerSprite: {fileID: 9097583082903234559, guid: 075ccbb698a468a43820f879c45e58c8, type: 3}
   playerScale: 2
@@ -23,6 +24,10 @@ MonoBehaviour:
   enemyFlipX: 1
   enemyScale: 2
   battleMusic: {fileID: 0}
-  attackStartClip: {fileID: 0}
-  attackEndClip: {fileID: 0}
-  healClip: {fileID: 0}
+  attackStartClip: {fileID: 8300000, guid: d4fa230562f422f4db2a9a4e1444f1c0, type: 3}
+  attackEndClip: {fileID: 8300000, guid: eed2d24805af4ee40bfc7331843f00a4, type: 3}
+  healClip: {fileID: 8300000, guid: b90b642d094158249b619dd9391d851f, type: 3}
+  gameOverClip: {fileID: 8300000, guid: 29f8dcd95c7377e478c0399ce01ba5df, type: 3}
+  useHurtAnimation: 1
+  useDieAnimation: 1
+  gameOverScene: 
