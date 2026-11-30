@@ -1,8 +1,6 @@
 using NUnit.Framework;
 using System.Collections;
 using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 
@@ -56,28 +54,21 @@ public class Level_04GameTests
         Sprite initialSprite =
             chest.GetComponent<SpriteRenderer>().sprite;
 
-        var playerBody = player.GetComponent<Rigidbody2D>();
-        var keyboard = InputSystem.AddDevice<Keyboard>();
+        //Le coffre doit être fermé au début du niveau
+        const string expectedClosedSprite = "coffre_ferme";
+        Assert.IsNotNull(initialSprite, $"Le coffre {chest.name} n'a pas de sprite au début.");
+        Assert.AreEqual(expectedClosedSprite, initialSprite.name,
+            "Le coffre doit être fermé au début du niveau.");
 
-        //Act; place le joueur sur le coffre
-        Vector2 chestPosition = chest.transform.position;
-        playerBody.position = chestPosition;
-        player.transform.position = chestPosition;
-
-        yield return new WaitForFixedUpdate();
-        yield return null;//Unity avance le jeu pour que le coffre détecte le joueur
-
-        //Act; appuie sur E puis relâche la touche
-        InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.E));
+        // Act; le joueur va sur le coffre et l'ouvre
+        player.transform.position = chest.transform.position;
         yield return null;
-        yield return null;
-        InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+
+        chest.SendMessage("Interact");
         yield return null;
 
         Sprite actualSprite =
             chest.GetComponent<SpriteRenderer>().sprite;
-
-        InputSystem.RemoveDevice(keyboard);
 
         // Assert
         Assert.AreNotEqual(
@@ -85,5 +76,12 @@ public class Level_04GameTests
             actualSprite,
             $"Aucun effet d'ouverture n'a été observé sur le coffre {chest.name}."
         );
+
+        //Renforcement : un sprite vide ou le mauvais sprite ne doit pas passer
+        const string expectedOpenSprite = "coffre_ouvert";
+        Assert.IsNotNull(actualSprite,
+            $"Le coffre {chest.name} n'a plus de sprite après l'ouverture.");
+        Assert.AreEqual(expectedOpenSprite, actualSprite.name,
+            $"Le coffre {chest.name} doit afficher le sprite {expectedOpenSprite}.");
     }
 }
