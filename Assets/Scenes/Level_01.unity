@@ -2942,7 +2942,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c06a6b0d8bd2514bbc055f96e0c6a59, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GameScripts::PauseManager
-  pausePanel: {fileID: 0}
+  pausePanel: {fileID: 832025004}
   mainMenuSceneName: MainMenu
 --- !u!4 &1507059628
 Transform:
@@ -16778,6 +16778,10 @@ MonoBehaviour:
   victoryText: {fileID: 2025167129}
   restartButton: {fileID: 1557700687}
   nextButton: {fileID: 2137172190}
+  hideOnVictory: []
+  victoryMusic: {fileID: 0}
+  volume: 0.8
+  loop: 0
 --- !u!4 &1950487523
 Transform:
   m_ObjectHideFlags: 0
