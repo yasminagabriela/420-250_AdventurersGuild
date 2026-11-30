@@ -2226,6 +2226,11 @@ MonoBehaviour:
   victoryText: {fileID: 636738736}
   restartButton: {fileID: 425286619}
   nextButton: {fileID: 77031378}
+  hideOnVictory:
+  - {fileID: 1583951735}
+  victoryMusic: {fileID: 8300000, guid: 093e19de0d67da045b74b22d0d69e1de, type: 3}
+  volume: 0.8
+  loop: 0
 --- !u!4 &436200930
 Transform:
   m_ObjectHideFlags: 0
@@ -9863,6 +9868,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 156429627}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1583951735 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3425714798963261194, guid: a02776bc764dad44a8f5548a72f5da56, type: 3}
+  m_PrefabInstance: {fileID: 1805984294}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1590560624
 GameObject:
   m_ObjectHideFlags: 0

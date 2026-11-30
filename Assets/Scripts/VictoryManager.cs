@@ -7,6 +7,7 @@ public class VictoryManager : MonoBehaviour
     public GameObject victoryText;
     public GameObject restartButton;
     public GameObject nextButton;
+    public GameObject[] hideOnVictory;   // UI à cacher pendant l'écran de victoire
 
     [Header("Musique de victoire (optionnel)")]
     [Tooltip("Vide = pas de musique, la musique du niveau continue.")]
@@ -19,6 +20,12 @@ public class VictoryManager : MonoBehaviour
     {
         LevelProgress.CompleteCurrentLevel();   // débloque le niveau suivant dans le menu
         Time.timeScale = 0f;                    // le jeu s'arrête derrière l'écran de victoire
+                                                // Cacher la barre de vie (et autre UI du jeu) derrière l'écran de victoire
+        foreach (GameObject ui in hideOnVictory)
+        {
+            if (ui != null)
+                ui.SetActive(false);
+        }
         victoryPanel.SetActive(true);
         victoryText.SetActive(true);
         restartButton.SetActive(true);
