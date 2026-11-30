@@ -77,7 +77,7 @@ namespace AdventurersGuild
 
         private void ShowSprite()
         {
-            spriteRenderer.sprite = IsOpened ? openSprite : closedSprite;
+            spriteRenderer.sprite = IsOpened ? null : closedSprite;
         }
 
         private void PlayOpenSound()
