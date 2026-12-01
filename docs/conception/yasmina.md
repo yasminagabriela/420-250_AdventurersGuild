@@ -40,14 +40,14 @@ BF dont je suis responsable : BF-01 (barre d'inventaire), BF-02 (carte), BF-04 (
 - Pourquoi c'est violé : son rôle se décrit avec un « et » (déroule le combat **et** joue les animations, les sons et les effets). Changer une animation ou un son oblige à modifier la classe qui contient les règles du tour par tour, et les deux sont mêlés dans les mêmes méthodes.
 - Proposition : créer une classe BattleView (Présentation) qui reçoit `playerAnimator`, les sons et les effets, avec des méthodes comme `PlayPlayerAttack()` et `PlayEnemyAttack()`. BattleController la reçoit par un champ assigné dans l'Inspector (association) et garde seulement les règles : `PlayerTurn()`, `AdvanceTurn()`, `EnemyTurn()`, `EndBattle()`, avec `attackDamage` et `_state`.
 - BF touchés : BF-04, BF-11
-- Issue : #..
+- Issue : #60
 
 ### C2 — BattleController · OCP · Violé
 - Ce que montre le diagramme : `PlayerTurn(index : int)` reçoit le numéro de l'option choisie dans BattleMenu (`optionNames : string[]`) et traite toutes les actions du joueur (attaquer, soigner, fuir) dans la même méthode.
 - Pourquoi c'est violé : ajouter une nouvelle action (par exemple « Défendre » ou « Utiliser un objet ») oblige à modifier `PlayerTurn()`, qui fonctionne déjà pour les trois autres actions, et à décaler les numéros d'options.
 - Proposition : créer une classe parente BattleAction avec une méthode `Execute()`, et une classe enfant par action (AttackAction, HealAction, FleeAction). BattleController garde une liste d'actions et appelle `Execute()` sur celle choisie. Ajouter une action = ajouter une classe enfant, sans toucher à `PlayerTurn()`.
 - BF touchés : BF-04, BF-11
-- Issue : #..
+- Issue : #61
 
 ### C3 — EnemyData et BattleTheme · OCP · Respecté
 - Ce que montre le diagramme : BattleTrigger a une association vers EnemyData (`-enemyData`) et vers BattleTheme (`-theme`), et BattleEnemyApplier et BattleThemeApplier lisent ces classes. Aucune classe n'a d'attribut de type énumération pour le type d'ennemi ou de niveau.
