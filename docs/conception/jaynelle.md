@@ -1,4 +1,4 @@
-# Conception — Prénom
+# Conception — Jaynelle
 
 BF dont je suis responsable : BF-11 (niveau de vie du joueur), BF-12 (récompenses d'un coffre), BF-13 (affichage du joueur en guérison), BF-14 (son après une attaque du joueur), BF-15 (affichage du joueur en attaque)
 
